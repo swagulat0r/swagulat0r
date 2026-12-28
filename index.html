@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FUNG0985 | QA, moderation and events</title>
+  <meta name="description" content="FUNG0985: game QA testing, moderation and event organization.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>FUNG0985</h1>
+    <p class="role">QA tester, moderator and event organizer.</p>
+    <p>Hi, I’m FUNG0985. I do QA, moderation and event organization, and I plan to start community management if I ever get the chance.</p>
+    <p><strong>QA on 21 Roblox games and 2 games outside Roblox, plus moderation for 7 games and groups.</strong></p>
+    <nav>
+      <a href="#bug-report">Bug report</a>
+      <a href="#skills">Skills</a>
+      <a href="#qa">QA</a>
+      <a href="#moderation">Moderation</a>
+      <a href="#events">Events</a>
+      <a class="button" href="#contact">Contact me</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="bug-report" class="card">
+      <h2>Find it, repeat it, report it.</h2>
+      <p>Everything in this report has long been released, and you can see it for yourself in Anime Zero, so this is not any form of leaking.</p>
+      <h3>Screen flickers when swapping from Chisa to Cha</h3>
+      <p>Game: Anime Zero<br>Severity: Moderate<br>Type: Visual bug</p>
+      <h4>Description</h4>
+      <p>I equipped both Chisa and Cha and when I swapped from Chisa to Cha, my screen started to flicker. I tried switching the combination and went from Cha to Chisa instead but I didn’t experience the flickering. I also didn’t experience the flickering when switching for a second time from Chisa to Cha in the same match. So it only happens when you FIRST switch from Chisa to Cha in a match.</p>
+      <h4>Replication</h4>
+      <ol>
+        <li>Equip Chisa as your first slot and Cha as your second slot.</li>
+        <li>Join the story game mode/infinite.</li>
+        <li>Click the swap button.</li>
+      </ol>
+      <h4>Extra notes</h4>
+      <ul>
+        <li>First video is when I gave it a bit more time for everything to load properly so I could reach the final verdict.</li>
+        <li>2nd video is when I switched the order and attempted to switch from Cha to Chisa but didn’t experience the bug.</li>
+        <li>3rd video is when I first encountered the bug and gave everything about 30 seconds to load.</li>
+      </ul>
+    </section>
+
+    <section id="skills">
+      <h2>What I bring to your game.</h2>
+      <ul class="tags">
+        <li>QA testing</li>
+        <li>Bug reporting</li>
+        <li>Reproducing bugs</li>
+        <li>Moderation</li>
+        <li>Event organization</li>
+        <li>Adaptability</li>
+        <li>Attention to detail</li>
+        <li>Clear communication</li>
+        <li>Problem solving</li>
+        <li>Teamwork</li>
+      </ul>
+      <h3>Tools I use</h3>
+      <ul class="tags">
+        <li>Discord</li>
+        <li>Notion</li>
+        <li>Screen recording</li>
+      </ul>
+    </section>
+
+    <section id="spotlight" hidden>
+      <h2>Games in the spotlight.</h2>
+      <a id="game" target="_blank" rel="noopener">
+        <strong id="game-name"></strong><br>
+        <span id="game-stats"></span>
+      </a>
+      <p><button id="prev">Previous</button> <button id="pause">Pause</button> <button id="next">Next</button></p>
+      <small id="updated"></small>
+    </section>
+
+    <section id="qa">
+      <h2>Games I’ve tested.</h2>
+      <h3>Roblox</h3>
+      <ul class="tags">
+        <li>Anime Zero</li>
+        <li>Mole Bonking Simulator</li>
+        <li>Slap Duels</li>
+        <li>Rensselaer County</li>
+        <li>Anime Rivals</li>
+        <li>Survive Overnight in a Mega Store</li>
+        <li>Pixel Tower Defense</li>
+        <li>Pixel Quest</li>
+        <li>Be a Thief/Thief Sim</li>
+        <li>Night Shift</li>
+        <li>Busy Business</li>
+        <li>Timber</li>
+        <li>Steal a Gubby</li>
+        <li>Steal a 99 Nights in the Forest</li>
+        <li>Sword Mayhem</li>
+        <li>Pirate Mayhem</li>
+        <li>Amazing!</li>
+        <li>Slide House Tumble</li>
+        <li>Power High</li>
+        <li>Weenie Inc</li>
+        <li>Hide</li>
+      </ul>
+      <h3>Outside of Roblox</h3>
+      <ul class="tags">
+        <li>mo.co</li>
+        <li>blindshot (on all out)</li>
+      </ul>
+    </section>
+
+    <section id="moderation">
+      <h2>Keeping communities in order.</h2>
+      <ul class="tags">
+        <li>Car dealership tycoon (Foxzie)</li>
+        <li>Unico</li>
+        <li>The British Army</li>
+        <li>Mole Bonking Simulator</li>
+        <li>Sword Mayhem</li>
+        <li>Pirate Mayhem</li>
+        <li>The Bleak (sime interactive)</li>
+      </ul>
+    </section>
+
+    <section id="events">
+      <h2>Getting players together.</h2>
+      <ul class="tags">
+        <li>Roblox</li>
+        <li>Previously Tower Defenders</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>I often do all of these things for free if your game is fun, but feel free to pay me if you feel like hiring me.</p>
+    <h2 id="contact">Got a game that needs testing?</h2>
+    <p>Discord: bobthefoolo<br>Roblox: FUNG0985</p>
+  </footer>
+  <script>
+    const $ = id => document.getElementById(id);
+    let games = [], i = 0, paused = matchMedia('(prefers-reduced-motion: reduce)').matches, held = false;
+    function show(step) {
+      i = (i + step + games.length) % games.length;
+      const g = games[i], n = x => x.toLocaleString('en');
+      $('game').href = g.url;
+      $('game-name').textContent = g.name;
+      $('game-stats').textContent = `${n(g.playing)} playing, ${n(g.visits)} visits, ${n(g.favorites)} favorites`;
+    }
+    const label = () => $('pause').textContent = paused ? 'Play' : 'Pause';
+    fetch('stats.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
+      games = d.games;
+      if (!games.length) return;
+      $('spotlight').hidden = false;
+      $('updated').textContent = 'Stats last updated ' + new Date(d.updated).toLocaleString();
+      show(0); label();
+      setInterval(() => { if (!paused && !held) show(1); }, 5000);
+    }).catch(() => {});
+    $('prev').onclick = () => show(-1);
+    $('next').onclick = () => show(1);
+    $('pause').onclick = () => { paused = !paused; label(); };
+    for (const [e, v] of [['mouseenter', true], ['mouseleave', false], ['focus', true], ['blur', false]])
+      $('game').addEventListener(e, () => held = v);
+  </script>
+</body>
+</html>
