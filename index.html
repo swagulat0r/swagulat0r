@@ -21,7 +21,13 @@
         <a href="#bug-report">Report</a>
         <a href="#moderation">Community</a>
       </div>
-      <a class="nav-cta" href="#contact">Let’s work <span>↗</span></a>
+      <div class="nav-actions">
+        <button id="sound-toggle" class="sound-toggle" type="button" aria-label="Enable interface sound" aria-pressed="false">
+          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="sound-label">Sound off</span>
+        </button>
+        <a class="nav-cta" href="#contact">Let’s work <span>↗</span></a>
+      </div>
     </nav>
 
     <div class="hero-copy">
@@ -95,57 +101,80 @@
     <section id="qa" class="reveal">
       <p class="section-kicker">02 / Experience</p>
       <h2>Games I’ve tested.</h2>
-      <h3>Roblox</h3>
-      <ul class="tags">
-        <li>Anime Zero</li>
-        <li>Mole Bonking Simulator</li>
-        <li>Slap Duels</li>
-        <li>Rensselaer County</li>
-        <li>Anime Rivals</li>
-        <li>Survive Overnight in a Mega Store</li>
-        <li>Pixel Tower Defense</li>
-        <li>Pixel Quest</li>
-        <li>Be a Thief/Thief Sim</li>
-        <li>Night Shift</li>
-        <li>Busy Business</li>
-        <li>Timber</li>
-        <li>Steal a Gubby</li>
-        <li>Steal a 99 Nights in the Forest</li>
-        <li>Sword Mayhem</li>
-        <li>Pirate Mayhem</li>
-        <li>Amazing!</li>
-        <li>Slide House Tumble</li>
-        <li>Power High</li>
-        <li>Weenie Inc</li>
-        <li>Hide</li>
-      </ul>
-      <h3>Outside of Roblox</h3>
-      <ul class="tags">
-        <li>mo.co</li>
-        <li>blindshot (on all out)</li>
-      </ul>
+      <div class="game-tools">
+        <div class="game-filters" role="group" aria-label="Filter games by platform">
+          <button type="button" data-game-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-game-filter="roblox" aria-pressed="false">Roblox</button>
+          <button type="button" data-game-filter="other" aria-pressed="false">Other</button>
+        </div>
+        <label class="game-search">
+          <span class="sr-only">Search tested games</span>
+          <input id="game-search" type="search" placeholder="Find a game…" autocomplete="off">
+          <span aria-hidden="true">⌕</span>
+        </label>
+      </div>
+      <p id="game-count" class="game-count" aria-live="polite"></p>
+      <div class="game-group" data-game-group="roblox">
+        <h3>Roblox <span>01—21</span></h3>
+        <ul class="tags game-list">
+          <li>Anime Zero</li>
+          <li>Mole Bonking Simulator</li>
+          <li>Slap Duels</li>
+          <li>Rensselaer County</li>
+          <li>Anime Rivals</li>
+          <li>Survive Overnight in a Mega Store</li>
+          <li>Pixel Tower Defense</li>
+          <li>Pixel Quest</li>
+          <li>Be a Thief/Thief Sim</li>
+          <li>Night Shift</li>
+          <li>Busy Business</li>
+          <li>Timber</li>
+          <li>Steal a Gubby</li>
+          <li>Steal a 99 Nights in the Forest</li>
+          <li>Sword Mayhem</li>
+          <li>Pirate Mayhem</li>
+          <li>Amazing!</li>
+          <li>Slide House Tumble</li>
+          <li>Power High</li>
+          <li>Weenie Inc</li>
+          <li>Hide</li>
+        </ul>
+      </div>
+      <div class="game-group" data-game-group="other">
+        <h3>Outside Roblox <span>22—23</span></h3>
+        <ul class="tags game-list">
+          <li>mo.co</li>
+          <li>blindshot (on all out)</li>
+        </ul>
+      </div>
     </section>
 
     <section id="bug-report" class="card reveal">
       <p class="section-kicker">03 / Case study</p>
       <h2>Find it, repeat it, report it.</h2>
-      <p>Everything in this report has long been released, and you can see it for yourself in Anime Zero, so this is not any form of leaking.</p>
+      <p class="report-intro">A reproducible visual issue found during a live Anime Zero match. Everything in this report has long been released and can be seen in-game.</p>
       <h3>Screen flickers when swapping from Chisa to Cha</h3>
-      <p>Game: Anime Zero<br>Severity: Moderate<br>Type: Visual bug</p>
+      <div class="report-meta" aria-label="Bug report details">
+        <span><small>Game</small>Anime Zero</span>
+        <span><small>Severity</small><b>Moderate</b></span>
+        <span><small>Type</small>Visual bug</span>
+      </div>
       <h4>Description</h4>
       <p>I equipped both Chisa and Cha and when I swapped from Chisa to Cha, my screen started to flicker. I tried switching the combination and went from Cha to Chisa instead but I didn’t experience the flickering. I also didn’t experience the flickering when switching for a second time from Chisa to Cha in the same match. So it only happens when you FIRST switch from Chisa to Cha in a match.</p>
       <h4>Replication</h4>
-      <ol>
+      <ol class="test-steps">
         <li>Equip Chisa as your first slot and Cha as your second slot.</li>
         <li>Join the story game mode/infinite.</li>
         <li>Click the swap button.</li>
       </ol>
-      <h4>Extra notes</h4>
-      <ul>
-        <li>First video is when I gave it a bit more time for everything to load properly so I could reach the final verdict.</li>
-        <li>2nd video is when I switched the order and attempted to switch from Cha to Chisa but didn’t experience the bug.</li>
-        <li>3rd video is when I first encountered the bug and gave everything about 30 seconds to load.</li>
-      </ul>
+      <details class="report-notes">
+        <summary>Additional test notes</summary>
+        <ul>
+          <li>First video is when I gave it a bit more time for everything to load properly so I could reach the final verdict.</li>
+          <li>2nd video is when I switched the order and attempted to switch from Cha to Chisa but didn’t experience the bug.</li>
+          <li>3rd video is when I first encountered the bug and gave everything about 30 seconds to load.</li>
+        </ul>
+      </details>
     </section>
 
     <section id="moderation" class="reveal">
@@ -184,6 +213,45 @@
   <script>
     const $ = id => document.getElementById(id);
     let games = [], i = 0, paused = matchMedia('(prefers-reduced-motion: reduce)').matches, held = false;
+    let audioContext = null, soundEnabled = false;
+
+    function playTone(kind = 'tap') {
+      if (!soundEnabled) return;
+      audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+      if (audioContext.state === 'suspended') audioContext.resume();
+      const now = audioContext.currentTime;
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const settings = kind === 'hover'
+        ? { frequency: 360, duration: .035, volume: .018 }
+        : kind === 'slide'
+          ? { frequency: 520, duration: .09, volume: .035 }
+          : { frequency: 440, duration: .07, volume: .04 };
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(settings.frequency, now);
+      if (kind === 'tap') oscillator.frequency.exponentialRampToValueAtTime(620, now + settings.duration);
+      gain.gain.setValueAtTime(settings.volume, now);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + settings.duration);
+      oscillator.connect(gain).connect(audioContext.destination);
+      oscillator.start(now);
+      oscillator.stop(now + settings.duration);
+    }
+
+    const soundToggle = $('sound-toggle');
+    soundToggle.onclick = () => {
+      soundEnabled = !soundEnabled;
+      soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+      soundToggle.setAttribute('aria-label', soundEnabled ? 'Disable interface sound' : 'Enable interface sound');
+      soundToggle.querySelector('.sound-label').textContent = soundEnabled ? 'Sound on' : 'Sound off';
+      if (soundEnabled) playTone('tap');
+    };
+
+    document.querySelectorAll('a, button').forEach(element => {
+      element.addEventListener('pointerenter', () => playTone('hover'));
+      element.addEventListener('click', () => {
+        if (element !== soundToggle) playTone('tap');
+      });
+    });
 
     const progress = document.querySelector('.scroll-progress span');
     const glow = document.querySelector('.cursor-glow');
@@ -259,12 +327,52 @@
     }, { rootMargin: '-40% 0px -55% 0px' });
     document.querySelectorAll('main section[id]').forEach(section => navObserver.observe(section));
 
+    const gameSearch = $('game-search');
+    const gameCount = $('game-count');
+    const gameGroups = [...document.querySelectorAll('.game-group')];
+    const gameItems = gameGroups.flatMap(group => [...group.querySelectorAll('.game-list li')]);
+    const gameFilters = [...document.querySelectorAll('[data-game-filter]')];
+
+    function filterGames() {
+      const activeFilter = gameFilters.find(button => button.getAttribute('aria-pressed') === 'true').dataset.gameFilter;
+      const query = gameSearch.value.trim().toLocaleLowerCase();
+      let visibleCount = 0;
+
+      gameGroups.forEach(group => {
+        const groupMatches = activeFilter === 'all' || group.dataset.gameGroup === activeFilter;
+        let groupCount = 0;
+        group.querySelectorAll('.game-list li').forEach(game => {
+          const matches = groupMatches && game.textContent.toLocaleLowerCase().includes(query);
+          game.hidden = !matches;
+          if (matches) {
+            visibleCount++;
+            groupCount++;
+          }
+        });
+        group.classList.toggle('is-empty', groupCount === 0);
+      });
+
+      gameCount.textContent = visibleCount
+        ? `Showing ${visibleCount} of ${gameItems.length} games`
+        : 'No games match your search.';
+    }
+
+    gameFilters.forEach(button => {
+      button.addEventListener('click', () => {
+        gameFilters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+        filterGames();
+      });
+    });
+    gameSearch.addEventListener('input', filterGames);
+    filterGames();
+
     function show(step) {
       i = (i + step + games.length) % games.length;
       const g = games[i], n = x => x.toLocaleString('en');
       $('game').href = g.url;
       $('game-name').textContent = g.name;
       $('game-stats').textContent = `${n(g.playing)} playing, ${n(g.visits)} visits, ${n(g.favorites)} favorites`;
+      playTone('slide');
     }
     const label = () => $('pause').textContent = paused ? 'Play' : 'Pause';
     fetch('stats.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
