@@ -19,7 +19,8 @@
         <a href="#skills">Skills</a>
         <a href="#qa">QA</a>
         <a href="#bug-report">Report</a>
-        <a href="#moderation">Community</a>
+        <a href="#moderation">Moderation</a>
+        <a href="#events">Events</a>
       </div>
       <div class="nav-actions">
         <button id="sound-toggle" class="sound-toggle" type="button" aria-label="Enable interface sound" aria-pressed="false">
@@ -33,7 +34,7 @@
     <div class="hero-copy">
       <p class="eyebrow"><span></span> Available for QA work</p>
       <h1>I find the bugs<br><em>before players do.</em></h1>
-      <p class="hero-description">Hi, I’m FUNG0985 — a QA tester, moderator and event organizer who turns awkward play sessions into clear, actionable reports.</p>
+      <p class="hero-description">I’ve tested 21 Roblox games and two games outside Roblox, moderated seven games and communities, and helped organize events. I’m adaptable, active, and professional, and I believe every player deserves to be treated fairly and with respect. I pay close attention during testing, reproduce issues carefully, and explain what I find in clear, useful reports. I enjoy working with others and communicating openly to help make games and communities better for everyone.</p>
       <div class="hero-actions">
         <a class="primary-button" href="#qa">Explore my work <span>↓</span></a>
         <a class="text-button" href="#bug-report">Read a bug report <span>↗</span></a>
@@ -178,7 +179,7 @@
     </section>
 
     <section id="moderation" class="reveal">
-      <p class="section-kicker">04 / Community</p>
+      <p class="section-kicker">04 / Moderation</p>
       <h2>Keeping communities in order.</h2>
       <ul class="tags">
         <li>Car dealership tycoon (Foxzie)</li>
@@ -189,6 +190,23 @@
         <li>Pirate Mayhem</li>
         <li>The Bleak (sime interactive)</li>
       </ul>
+      <div class="challenge-entry">
+        <span class="challenge-label">Interactive scenario / 01</span>
+        <h3>Make the fair call.</h3>
+        <p>Step into a quick moderation moment and choose how you’d handle it.</p>
+        <button class="challenge-start" type="button" aria-expanded="false" aria-controls="moderation-game">Start moderation mini-game <span>↗</span></button>
+      </div>
+      <div id="moderation-game" class="mini-game" hidden>
+        <p class="scenario-label">Scenario</p>
+        <h3>Two players report each other, but you only have part of the story. What do you do first?</h3>
+        <div class="scenario-options">
+          <button type="button" data-correct="false">Immediately punish both players to end the argument.</button>
+          <button type="button" data-correct="true">Listen to both sides, check the context, and apply the same rules fairly.</button>
+          <button type="button" data-correct="false">Ignore the reports and hope the disagreement goes away.</button>
+        </div>
+        <p class="scenario-feedback" role="status" aria-live="polite"></p>
+        <button class="scenario-retry" type="button" hidden>Try again</button>
+      </div>
     </section>
 
     <section id="events" class="reveal">
@@ -198,6 +216,46 @@
         <li>Roblox</li>
         <li>Previously Tower Defenders</li>
       </ul>
+      <div class="challenge-entry">
+        <span class="challenge-label">Interactive scenario / 02</span>
+        <h3>Get the event moving.</h3>
+        <p>Take on a quick event-planning moment inspired by bringing players together.</p>
+        <button class="challenge-start" type="button" aria-expanded="false" aria-controls="events-game">Start event mini-game <span>↗</span></button>
+      </div>
+      <div id="events-game" class="mini-game" hidden>
+        <p class="scenario-label">Scenario</p>
+        <h3>The event is about to start and players aren’t sure where to meet. What helps most?</h3>
+        <div class="scenario-options">
+          <button type="button" data-correct="false">Assume everyone already knows the plan.</button>
+          <button type="button" data-correct="false">Change the meeting place without telling anyone.</button>
+          <button type="button" data-correct="true">Share clear time, place, and joining instructions, then repeat them as it starts.</button>
+        </div>
+        <p class="scenario-feedback" role="status" aria-live="polite"></p>
+        <button class="scenario-retry" type="button" hidden>Try again</button>
+      </div>
+    </section>
+
+    <section id="portfolio-quiz" class="quiz-section reveal">
+      <p class="section-kicker">06 / Quick-fire round</p>
+      <h2>How well do you know my portfolio?</h2>
+      <p class="quiz-intro">Five quick questions about the games I’ve tested, the bug I reported, and the communities and events I’ve helped with.</p>
+      <div class="quiz-play">
+        <div class="quiz-topline">
+          <span id="quiz-progress">Question 1 of 5</span>
+          <span class="quiz-score">Score <strong id="quiz-score">0</strong></span>
+        </div>
+        <div class="quiz-progress" aria-hidden="true"><span id="quiz-progress-bar"></span></div>
+        <h3 id="quiz-question"></h3>
+        <div id="quiz-options" class="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+        <p id="quiz-feedback" class="quiz-feedback" role="status" aria-live="polite"></p>
+        <button id="quiz-next" type="button" hidden>Next question</button>
+      </div>
+      <div id="quiz-result" class="quiz-result" role="status" aria-live="polite" hidden>
+        <span class="result-mark" aria-hidden="true">✓</span>
+        <h3>Round complete.</h3>
+        <p id="quiz-result-text"></p>
+        <button id="quiz-restart" type="button">Play again</button>
+      </div>
     </section>
 
   </main>
@@ -246,11 +304,13 @@
       if (soundEnabled) playTone('tap');
     };
 
-    document.querySelectorAll('a, button').forEach(element => {
-      element.addEventListener('pointerenter', () => playTone('hover'));
-      element.addEventListener('click', () => {
-        if (element !== soundToggle) playTone('tap');
-      });
+    document.addEventListener('pointerover', event => {
+      const element = event.target.closest('a, button');
+      if (element && !element.contains(event.relatedTarget)) playTone('hover');
+    });
+    document.addEventListener('click', event => {
+      const element = event.target.closest('a, button');
+      if (element && element !== soundToggle) playTone('tap');
     });
 
     const progress = document.querySelector('.scroll-progress span');
@@ -365,6 +425,153 @@
     });
     gameSearch.addEventListener('input', filterGames);
     filterGames();
+
+    document.querySelectorAll('.challenge-start').forEach(button => {
+      const game = $(button.getAttribute('aria-controls'));
+      button.dataset.startLabel = button.textContent;
+      button.addEventListener('click', () => {
+        game.hidden = !game.hidden;
+        button.setAttribute('aria-expanded', String(!game.hidden));
+        button.textContent = game.hidden ? button.dataset.startLabel : 'Close mini-game ↑';
+        if (!game.hidden) game.querySelector('.scenario-options button').focus();
+      });
+    });
+
+    document.querySelectorAll('.mini-game').forEach(game => {
+      const options = [...game.querySelectorAll('.scenario-options button')];
+      const feedback = game.querySelector('.scenario-feedback');
+      const retry = game.querySelector('.scenario-retry');
+
+      options.forEach(option => {
+        option.addEventListener('click', () => {
+          const correct = option.dataset.correct === 'true';
+          options.forEach(answer => {
+            answer.disabled = true;
+            if (answer.dataset.correct === 'true') answer.classList.add('is-correct');
+          });
+          if (!correct) option.classList.add('is-incorrect');
+          feedback.dataset.result = correct ? 'correct' : 'incorrect';
+          feedback.textContent = correct
+            ? 'That’s the fair, clear-headed move.'
+            : 'Not quite—check the context and give everyone a fair chance to be heard.';
+          retry.hidden = false;
+          retry.focus();
+        });
+      });
+
+      retry.addEventListener('click', () => {
+        options.forEach(option => {
+          option.disabled = false;
+          option.classList.remove('is-correct', 'is-incorrect');
+        });
+        feedback.textContent = '';
+        delete feedback.dataset.result;
+        retry.hidden = true;
+      });
+    });
+
+    const quizQuestions = [
+      {
+        question: 'Which game is the visual bug report about?',
+        choices: ['Anime Zero', 'Anime Rivals', 'Pixel Quest'],
+        answer: 0
+      },
+      {
+        question: 'What triggered the screen flicker?',
+        choices: [
+          'Switching from Cha to Chisa.',
+          'The second switch from Chisa to Cha.',
+          'The first switch from Chisa to Cha in a match.'
+        ],
+        answer: 2
+      },
+      {
+        question: 'Which pair is listed as tested outside Roblox?',
+        choices: [
+          'Timber and Hide',
+          'mo.co and blindshot (on all out)',
+          'Anime Zero and Slap Duels'
+        ],
+        answer: 1
+      },
+      {
+        question: 'Which title is listed as previous event experience?',
+        choices: ['Tower Defenders', 'Rensselaer County', 'Pirate Mayhem'],
+        answer: 0
+      },
+      {
+        question: 'Which title appears in the moderation experience?',
+        choices: ['Pixel Tower Defense', 'Weenie Inc', 'The Bleak (sime interactive)'],
+        answer: 2
+      }
+    ];
+    let quizIndex = 0, quizScore = 0;
+    const quizPlay = document.querySelector('.quiz-play');
+    const quizOptions = $('quiz-options');
+    const quizNext = $('quiz-next');
+    const quizResult = $('quiz-result');
+
+    function renderQuiz() {
+      const current = quizQuestions[quizIndex];
+      $('quiz-progress').textContent = `Question ${quizIndex + 1} of ${quizQuestions.length}`;
+      $('quiz-score').textContent = quizScore;
+      $('quiz-progress-bar').style.width = `${(quizIndex / quizQuestions.length) * 100}%`;
+      $('quiz-question').textContent = current.question;
+      $('quiz-feedback').textContent = '';
+      quizNext.hidden = true;
+      quizNext.textContent = quizIndex === quizQuestions.length - 1 ? 'See my score' : 'Next question';
+      quizOptions.replaceChildren();
+
+      current.choices.forEach((choice, choiceIndex) => {
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.textContent = choice;
+        option.addEventListener('click', () => {
+          const correct = choiceIndex === current.answer;
+          if (correct) quizScore++;
+          quizOptions.querySelectorAll('button').forEach((answer, index) => {
+            answer.disabled = true;
+            if (index === current.answer) answer.classList.add('is-correct');
+          });
+          if (!correct) option.classList.add('is-incorrect');
+          $('quiz-score').textContent = quizScore;
+          $('quiz-progress-bar').style.width = `${((quizIndex + 1) / quizQuestions.length) * 100}%`;
+          $('quiz-feedback').textContent = correct
+            ? 'That’s right!'
+            : `Not quite—the answer is ${current.choices[current.answer]}.`;
+          quizNext.hidden = false;
+          quizNext.focus();
+        });
+        quizOptions.append(option);
+      });
+    }
+
+    quizNext.addEventListener('click', () => {
+      if (quizIndex < quizQuestions.length - 1) {
+        quizIndex++;
+        renderQuiz();
+        quizOptions.querySelector('button').focus();
+        return;
+      }
+
+      quizPlay.hidden = true;
+      quizResult.hidden = false;
+      $('quiz-progress-bar').style.width = '100%';
+      $('quiz-result-text').textContent = `You got ${quizScore} out of ${quizQuestions.length}. ${
+        quizScore >= 4 ? 'You know this portfolio inside out!' : 'Have another look around and see if you can beat your score.'
+      }`;
+      $('quiz-restart').focus();
+    });
+
+    $('quiz-restart').addEventListener('click', () => {
+      quizIndex = 0;
+      quizScore = 0;
+      quizPlay.hidden = false;
+      quizResult.hidden = true;
+      renderQuiz();
+      quizOptions.querySelector('button').focus();
+    });
+    renderQuiz();
 
     function show(step) {
       i = (i + step + games.length) % games.length;
