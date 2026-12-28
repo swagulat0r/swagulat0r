@@ -46,6 +46,11 @@
       </ul>
     </section>
 
+    <div id="stats-loading" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Loading game stats…</span>
+    </div>
+
     <section id="spotlight" hidden>
       <h2>Games in the spotlight.</h2>
       <a id="game" target="_blank" rel="noopener">
@@ -151,12 +156,19 @@
     const label = () => $('pause').textContent = paused ? 'Play' : 'Pause';
     fetch('stats.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
       games = d.games;
-      if (!games.length) return;
+      $('stats-loading').hidden = true;
+      if (!games.length) {
+        $('stats-loading').hidden = false;
+        $('stats-loading').innerHTML = '<span>Game stats are unavailable.</span>';
+        return;
+      }
       $('spotlight').hidden = false;
       $('updated').textContent = 'Stats last updated ' + new Date(d.updated).toLocaleString();
       show(0); label();
       setInterval(() => { if (!paused && !held) show(1); }, 5000);
-    }).catch(() => {});
+    }).catch(() => {
+      $('stats-loading').innerHTML = '<span>Game stats are unavailable.</span>';
+    });
     $('prev').onclick = () => show(-1);
     $('next').onclick = () => show(1);
     $('pause').onclick = () => { paused = !paused; label(); };
