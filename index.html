@@ -8,24 +8,54 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>FUNG0985</h1>
-    <p class="role">QA tester, moderator and event organizer.</p>
-    <p>Hi, I’m FUNG0985. I do QA, moderation and event organization, and I plan to start community management if I ever get the chance.</p>
-    <p><strong>QA on 21 Roblox games and 2 games outside Roblox, plus moderation for 7 games and groups.</strong></p>
-    <nav>
-      <a href="#bug-report">Bug report</a>
-      <a href="#skills">Skills</a>
-      <a href="#qa">QA</a>
-      <a href="#moderation">Moderation</a>
-      <a href="#events">Events</a>
-      <a class="button" href="#contact">Contact me</a>
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="hero">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a class="brand" href="#" aria-label="FUNG0985 home"><span>F</span>FUNG0985</a>
+      <div class="nav-links">
+        <a href="#skills">Skills</a>
+        <a href="#qa">QA</a>
+        <a href="#bug-report">Report</a>
+        <a href="#moderation">Community</a>
+      </div>
+      <a class="nav-cta" href="#contact">Let’s work <span>↗</span></a>
     </nav>
+
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> Available for QA work</p>
+      <h1>I find the bugs<br><em>before players do.</em></h1>
+      <p class="hero-description">Hi, I’m FUNG0985 — a QA tester, moderator and event organizer who turns awkward play sessions into clear, actionable reports.</p>
+      <div class="hero-actions">
+        <a class="primary-button" href="#qa">Explore my work <span>↓</span></a>
+        <a class="text-button" href="#bug-report">Read a bug report <span>↗</span></a>
+      </div>
+    </div>
+
+    <div class="hero-world" aria-label="Interactive QA world">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="orb">
+        <div class="orb-grid"></div>
+        <div class="orb-core"><span>QA</span></div>
+      </div>
+      <div class="floating-note note-one"><span>01</span> Tested</div>
+      <div class="floating-note note-two"><span>23</span> Games</div>
+    </div>
+
+    <div class="hero-stats">
+      <div><strong>23</strong><span>Games tested</span></div>
+      <div><strong>7</strong><span>Communities</span></div>
+      <div><strong>100%</strong><span>Player focused</span></div>
+    </div>
   </header>
 
   <main>
-    <section id="skills">
-      <h2>What I bring to your game.</h2>
+    <section id="skills" class="reveal">
+      <p class="section-kicker">01 / Expertise</p>
+      <h2>What I bring to<br>your game.</h2>
       <ul class="tags">
         <li>QA testing</li>
         <li>Bug reporting</li>
@@ -51,7 +81,8 @@
       <span>Loading game stats…</span>
     </div>
 
-    <section id="spotlight" hidden>
+    <section id="spotlight" hidden class="reveal">
+      <p class="section-kicker">Live data / Roblox</p>
       <h2>Games in the spotlight.</h2>
       <a id="game" target="_blank" rel="noopener">
         <strong id="game-name"></strong><br>
@@ -61,7 +92,8 @@
       <small id="updated"></small>
     </section>
 
-    <section id="qa">
+    <section id="qa" class="reveal">
+      <p class="section-kicker">02 / Experience</p>
       <h2>Games I’ve tested.</h2>
       <h3>Roblox</h3>
       <ul class="tags">
@@ -94,7 +126,8 @@
       </ul>
     </section>
 
-    <section id="bug-report" class="card">
+    <section id="bug-report" class="card reveal">
+      <p class="section-kicker">03 / Case study</p>
       <h2>Find it, repeat it, report it.</h2>
       <p>Everything in this report has long been released, and you can see it for yourself in Anime Zero, so this is not any form of leaking.</p>
       <h3>Screen flickers when swapping from Chisa to Cha</h3>
@@ -115,7 +148,8 @@
       </ul>
     </section>
 
-    <section id="moderation">
+    <section id="moderation" class="reveal">
+      <p class="section-kicker">04 / Community</p>
       <h2>Keeping communities in order.</h2>
       <ul class="tags">
         <li>Car dealership tycoon (Foxzie)</li>
@@ -128,7 +162,8 @@
       </ul>
     </section>
 
-    <section id="events">
+    <section id="events" class="reveal">
+      <p class="section-kicker">05 / Events</p>
       <h2>Getting players together.</h2>
       <ul class="tags">
         <li>Roblox</li>
@@ -138,14 +173,92 @@
 
   </main>
 
-  <footer>
-    <p>I often do all of these things for free if your game is fun, but feel free to pay me if you feel like hiring me.</p>
-    <h2 id="contact">Got a game that needs testing?</h2>
-    <p>Discord: bobthefoolo<br>Roblox: FUNG0985</p>
+  <footer id="contact" class="reveal">
+    <p class="section-kicker">Have a project in mind?</p>
+    <h2>Let’s make it<br><em>play better.</em></h2>
+    <div class="contact-links">
+      <a href="https://discord.com/" target="_blank" rel="noopener">Discord <strong>bobthefoolo</strong> <span>↗</span></a>
+      <a href="https://www.roblox.com/users/profile" target="_blank" rel="noopener">Roblox <strong>FUNG0985</strong> <span>↗</span></a>
+    </div>
   </footer>
   <script>
     const $ = id => document.getElementById(id);
     let games = [], i = 0, paused = matchMedia('(prefers-reduced-motion: reduce)').matches, held = false;
+
+    const progress = document.querySelector('.scroll-progress span');
+    const glow = document.querySelector('.cursor-glow');
+    const heroWorld = document.querySelector('.hero-world');
+    const world = $('world');
+    const ctx = world.getContext('2d');
+    let particles = [];
+
+    function sizeWorld() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      world.width = innerWidth * dpr;
+      world.height = innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      particles = Array.from({ length: Math.min(55, Math.floor(innerWidth / 24)) }, () => ({
+        x: Math.random() * innerWidth,
+        y: Math.random() * innerHeight,
+        r: Math.random() * 1.4 + .3,
+        vx: (Math.random() - .5) * .12,
+        vy: (Math.random() - .5) * .12
+      }));
+    }
+
+    function drawWorld() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) p.x = innerWidth;
+        if (p.x > innerWidth) p.x = 0;
+        if (p.y < 0) p.y = innerHeight;
+        if (p.y > innerHeight) p.y = 0;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(117,87,255,.24)';
+        ctx.fill();
+      }
+      requestAnimationFrame(drawWorld);
+    }
+
+    sizeWorld();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) drawWorld();
+    addEventListener('resize', sizeWorld);
+
+    addEventListener('pointermove', event => {
+      glow.style.left = event.clientX + 'px';
+      glow.style.top = event.clientY + 'px';
+      if (matchMedia('(min-width: 901px)').matches) {
+        const x = (event.clientX / innerWidth - .5) * 12;
+        const y = (event.clientY / innerHeight - .5) * -12;
+        heroWorld.style.transform = `rotateX(${y}deg) rotateY(${x}deg)`;
+      }
+    });
+
+    addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progress.style.width = (max ? scrollY / max * 100 : 0) + '%';
+    }, { passive: true });
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(section => revealObserver.observe(section));
+
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        document.querySelectorAll('.nav-links a').forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+        });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('main section[id]').forEach(section => navObserver.observe(section));
+
     function show(step) {
       i = (i + step + games.length) % games.length;
       const g = games[i], n = x => x.toLocaleString('en');
