@@ -23,10 +23,29 @@
         <a href="#events">Events</a>
       </div>
       <div class="nav-actions">
-        <button id="sound-toggle" class="sound-toggle" type="button" aria-label="Enable interface sound" aria-pressed="false">
-          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="sound-label">Sound off</span>
+        <button id="music-menu-toggle" class="music-menu-toggle" type="button" aria-label="Open music controls" aria-expanded="false" aria-controls="music-menu">
+          <span aria-hidden="true">♫</span> Music
         </button>
+        <div id="music-menu" class="music-menu" role="region" aria-label="Background music controls" hidden>
+          <div class="music-menu-heading">
+            <div>
+              <p class="music-kicker">Background music</p>
+              <p class="music-title">Für Elise</p>
+              <p class="music-credit">Ludwig van Beethoven · synthesized piano</p>
+            </div>
+            <button id="music-menu-close" class="music-menu-close" type="button" aria-label="Close music controls">×</button>
+          </div>
+          <div class="music-actions">
+            <button id="music-play" type="button" aria-pressed="false">Play</button>
+            <button id="music-off" type="button">Off</button>
+          </div>
+          <label class="music-volume">
+            <span>Volume</span>
+            <input id="music-volume" type="range" min="0" max="100" step="1" value="25">
+            <output id="music-volume-value" for="music-volume">25%</output>
+          </label>
+          <p id="music-status" role="status" aria-live="polite">Music is off</p>
+        </div>
         <a class="nav-cta" href="#contact">Let’s work <span>↗</span></a>
       </div>
     </nav>
@@ -296,47 +315,137 @@
   <script>
     const $ = id => document.getElementById(id);
     let games = [], i = 0, paused = matchMedia('(prefers-reduced-motion: reduce)').matches, held = false;
-    let audioContext = null, soundEnabled = false;
+    let musicContext = null, musicOutput = null, musicPlaying = false, musicTimer = 0, musicStep = 0;
 
-    function playTone(kind = 'tap') {
-      if (!soundEnabled) return;
-      audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
-      if (audioContext.state === 'suspended') audioContext.resume();
-      const now = audioContext.currentTime;
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      const settings = kind === 'hover'
-        ? { frequency: 360, duration: .035, volume: .018 }
-        : kind === 'slide'
-          ? { frequency: 520, duration: .09, volume: .035 }
-          : { frequency: 440, duration: .07, volume: .04 };
-      oscillator.type = 'sine';
-      oscillator.frequency.setValueAtTime(settings.frequency, now);
-      if (kind === 'tap') oscillator.frequency.exponentialRampToValueAtTime(620, now + settings.duration);
-      gain.gain.setValueAtTime(settings.volume, now);
-      gain.gain.exponentialRampToValueAtTime(.0001, now + settings.duration);
-      oscillator.connect(gain).connect(audioContext.destination);
-      oscillator.start(now);
-      oscillator.stop(now + settings.duration);
+    const furElise = [
+      [76, .22], [75, .22], [76, .22], [75, .22], [76, .32], [71, .32], [74, .32], [72, .32], [69, .52],
+      [null, .12], [60, .28], [64, .28], [69, .28], [71, .48], [null, .1],
+      [64, .28], [68, .28], [71, .28], [72, .48], [null, .1],
+      [64, .28], [76, .22], [75, .22], [76, .22], [75, .22], [76, .32], [71, .32], [74, .32], [72, .32], [69, .52],
+      [null, .3]
+    ];
+    const musicMenuToggle = $('music-menu-toggle');
+    const musicMenu = $('music-menu');
+    const musicPlay = $('music-play');
+    const musicVolume = $('music-volume');
+    const musicStatus = $('music-status');
+    const musicVolumeValue = $('music-volume-value');
+
+    function closeMusicMenu() {
+      musicMenu.hidden = true;
+      musicMenuToggle.setAttribute('aria-expanded', 'false');
     }
 
-    const soundToggle = $('sound-toggle');
-    soundToggle.onclick = () => {
-      soundEnabled = !soundEnabled;
-      soundToggle.setAttribute('aria-pressed', String(soundEnabled));
-      soundToggle.setAttribute('aria-label', soundEnabled ? 'Disable interface sound' : 'Enable interface sound');
-      soundToggle.querySelector('.sound-label').textContent = soundEnabled ? 'Sound on' : 'Sound off';
-      if (soundEnabled) playTone('tap');
-    };
-
-    document.addEventListener('pointerover', event => {
-      const element = event.target.closest('a, button');
-      if (element && !element.contains(event.relatedTarget)) playTone('hover');
+    musicMenuToggle.addEventListener('click', () => {
+      musicMenu.hidden = !musicMenu.hidden;
+      musicMenuToggle.setAttribute('aria-expanded', String(!musicMenu.hidden));
+      if (!musicMenu.hidden) musicPlay.focus();
+    });
+    $('music-menu-close').addEventListener('click', () => {
+      closeMusicMenu();
+      musicMenuToggle.focus();
     });
     document.addEventListener('click', event => {
-      const element = event.target.closest('a, button');
-      if (element && element !== soundToggle) playTone('tap');
+      if (!musicMenu.contains(event.target) && !musicMenuToggle.contains(event.target)) closeMusicMenu();
     });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !musicMenu.hidden) {
+        closeMusicMenu();
+        musicMenuToggle.focus();
+      }
+    });
+
+    function updateMusicVolume() {
+      const volume = Number(musicVolume.value);
+      musicVolumeValue.textContent = volume ? `${volume}%` : '0%';
+      if (musicOutput && musicContext) {
+        musicOutput.gain.setTargetAtTime(volume / 100, musicContext.currentTime, .025);
+      }
+    }
+
+    musicVolume.addEventListener('input', updateMusicVolume);
+
+    function playPianoNote(midiNote, duration, startTime) {
+      const frequency = 440 * 2 ** ((midiNote - 69) / 12);
+      const noteEnvelope = musicContext.createGain();
+      noteEnvelope.gain.setValueAtTime(.0001, startTime);
+      noteEnvelope.gain.exponentialRampToValueAtTime(.18, startTime + .012);
+      noteEnvelope.gain.exponentialRampToValueAtTime(.0001, startTime + duration * .94);
+      noteEnvelope.connect(musicOutput);
+
+      [[1, 1], [2, .16], [3, .045]].forEach(([partial, level]) => {
+        const oscillator = musicContext.createOscillator();
+        const harmonic = musicContext.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.value = frequency * partial;
+        harmonic.gain.value = level;
+        oscillator.connect(harmonic).connect(noteEnvelope);
+        oscillator.start(startTime);
+        oscillator.stop(startTime + duration);
+      });
+    }
+
+    function scheduleMusicNote() {
+      if (!musicPlaying) return;
+      const [midiNote, duration] = furElise[musicStep];
+      if (midiNote !== null) playPianoNote(midiNote, duration, musicContext.currentTime);
+      musicStep = (musicStep + 1) % furElise.length;
+      musicTimer = window.setTimeout(scheduleMusicNote, duration * 1000);
+    }
+
+    async function startMusic() {
+      if (musicPlaying) return;
+      const AudioContextType = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextType) {
+        musicStatus.textContent = 'Audio playback is not supported in this browser.';
+        return;
+      }
+
+      try {
+        if (!musicContext) {
+          musicContext = new AudioContextType();
+          musicOutput = musicContext.createGain();
+          musicOutput.gain.value = Number(musicVolume.value) / 100;
+          musicOutput.connect(musicContext.destination);
+        }
+        await musicContext.resume();
+        musicOutput.gain.setTargetAtTime(Number(musicVolume.value) / 100, musicContext.currentTime, .025);
+        musicPlaying = true;
+        musicPlay.textContent = 'Pause';
+        musicPlay.setAttribute('aria-pressed', 'true');
+        musicStatus.textContent = 'Playing Für Elise';
+        scheduleMusicNote();
+      } catch (error) {
+        musicPlaying = false;
+        musicPlay.textContent = 'Play';
+        musicPlay.setAttribute('aria-pressed', 'false');
+        musicStatus.textContent = `Could not start music: ${error.message}`;
+        console.error('Could not start background music', error);
+      }
+    }
+
+    async function stopMusic(reset) {
+      musicPlaying = false;
+      window.clearTimeout(musicTimer);
+      if (reset) musicStep = 0;
+      musicPlay.textContent = 'Play';
+      musicPlay.setAttribute('aria-pressed', 'false');
+      musicStatus.textContent = reset ? 'Music is off' : 'Music paused';
+      if (musicContext && musicContext.state === 'running') {
+        try {
+          await musicContext.suspend();
+        } catch (error) {
+          musicStatus.textContent = `Could not stop music: ${error.message}`;
+          console.error('Could not stop background music', error);
+        }
+      }
+    }
+
+    musicPlay.addEventListener('click', () => {
+      if (musicPlaying) stopMusic(false);
+      else startMusic();
+    });
+    $('music-off').addEventListener('click', () => stopMusic(true));
 
     const progress = document.querySelector('.scroll-progress span');
     const glow = document.querySelector('.cursor-glow');
@@ -604,7 +713,6 @@
       $('game').href = g.url;
       $('game-name').textContent = g.name;
       $('game-stats').textContent = `${n(g.playing)} playing, ${n(g.visits)} visits, ${n(g.favorites)} favorites`;
-      playTone('slide');
     }
     const label = () => $('pause').textContent = paused ? 'Play' : 'Pause';
     fetch('stats.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
