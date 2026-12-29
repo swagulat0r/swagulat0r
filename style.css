@@ -49,7 +49,6 @@ body {
 .music-menu-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .music-kicker { margin: 0 0 8px; color: var(--purple); font: .62rem 'DM Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
 .music-title { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: -.04em; }
-.music-credit { margin: 3px 0 0; color: rgba(17,17,26,.58); font-size: .72rem; }
 .music-menu-close { width: 32px; height: 32px; padding: 0; color: var(--ink); border-color: var(--line); font-size: 1.15rem; }
 .music-menu-close:hover { color: var(--ink); background: white; }
 .music-actions { display: flex; gap: 8px; margin: 18px 0; }

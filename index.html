@@ -30,8 +30,7 @@
           <div class="music-menu-heading">
             <div>
               <p class="music-kicker">Background music</p>
-              <p class="music-title">Für Elise</p>
-              <p class="music-credit">Ludwig van Beethoven · synthesized piano</p>
+              <p class="music-title">Chill Beat</p>
             </div>
             <button id="music-menu-close" class="music-menu-close" type="button" aria-label="Close music controls">×</button>
           </div>
@@ -315,15 +314,13 @@
   <script>
     const $ = id => document.getElementById(id);
     let games = [], i = 0, paused = matchMedia('(prefers-reduced-motion: reduce)').matches, held = false;
-    let musicContext = null, musicOutput = null, musicPlaying = false, musicTimer = 0, musicStep = 0;
-
-    const furElise = [
-      [76, .22], [75, .22], [76, .22], [75, .22], [76, .32], [71, .32], [74, .32], [72, .32], [69, .52],
-      [null, .12], [60, .28], [64, .28], [69, .28], [71, .48], [null, .1],
-      [64, .28], [68, .28], [71, .28], [72, .48], [null, .1],
-      [64, .28], [76, .22], [75, .22], [76, .22], [75, .22], [76, .32], [71, .32], [74, .32], [72, .32], [69, .52],
-      [null, .3]
-    ];
+    let musicContext = null, musicOutput = null, noiseBuffer = null;
+    let musicPlaying = false, musicTimer = 0, musicStep = 0;
+    const beatStepDuration = 60 / 78 / 2;
+    const kickSteps = new Set([0, 5, 8, 13]);
+    const snareSteps = new Set([2, 6, 10, 14]);
+    const chordProgression = [[50, 53, 57, 60, 64], [46, 50, 53, 57, 60]];
+    const bassLine = [[38, 45], [34, 41]];
     const musicMenuToggle = $('music-menu-toggle');
     const musicMenu = $('music-menu');
     const musicPlay = $('music-play');
@@ -365,32 +362,94 @@
 
     musicVolume.addEventListener('input', updateMusicVolume);
 
-    function playPianoNote(midiNote, duration, startTime) {
+    function playBassNote(midiNote, startTime) {
       const frequency = 440 * 2 ** ((midiNote - 69) / 12);
-      const noteEnvelope = musicContext.createGain();
-      noteEnvelope.gain.setValueAtTime(.0001, startTime);
-      noteEnvelope.gain.exponentialRampToValueAtTime(.18, startTime + .012);
-      noteEnvelope.gain.exponentialRampToValueAtTime(.0001, startTime + duration * .94);
-      noteEnvelope.connect(musicOutput);
+      const oscillator = musicContext.createOscillator();
+      const filter = musicContext.createBiquadFilter();
+      const envelope = musicContext.createGain();
+      oscillator.type = 'triangle';
+      oscillator.frequency.value = frequency;
+      filter.type = 'lowpass';
+      filter.frequency.value = 260;
+      envelope.gain.setValueAtTime(.0001, startTime);
+      envelope.gain.exponentialRampToValueAtTime(.2, startTime + .018);
+      envelope.gain.exponentialRampToValueAtTime(.0001, startTime + beatStepDuration * 1.8);
+      oscillator.connect(filter).connect(envelope).connect(musicOutput);
+      oscillator.start(startTime);
+      oscillator.stop(startTime + beatStepDuration * 1.8);
+    }
 
-      [[1, 1], [2, .16], [3, .045]].forEach(([partial, level]) => {
+    function playChord(notes, startTime) {
+      const duration = beatStepDuration * 7.6;
+      const filter = musicContext.createBiquadFilter();
+      const envelope = musicContext.createGain();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1100, startTime);
+      filter.frequency.exponentialRampToValueAtTime(680, startTime + duration * .7);
+      envelope.gain.setValueAtTime(.0001, startTime);
+      envelope.gain.exponentialRampToValueAtTime(.075, startTime + .12);
+      envelope.gain.setValueAtTime(.075, startTime + duration * .72);
+      envelope.gain.exponentialRampToValueAtTime(.0001, startTime + duration);
+      filter.connect(envelope).connect(musicOutput);
+
+      notes.forEach(midiNote => {
         const oscillator = musicContext.createOscillator();
-        const harmonic = musicContext.createGain();
-        oscillator.type = 'sine';
-        oscillator.frequency.value = frequency * partial;
-        harmonic.gain.value = level;
-        oscillator.connect(harmonic).connect(noteEnvelope);
+        oscillator.type = 'triangle';
+        oscillator.frequency.value = 440 * 2 ** ((midiNote - 69) / 12);
+        oscillator.connect(filter);
         oscillator.start(startTime);
         oscillator.stop(startTime + duration);
       });
     }
 
-    function scheduleMusicNote() {
+    function playDrum(type, startTime, level) {
+      const source = musicContext.createBufferSource();
+      const filter = musicContext.createBiquadFilter();
+      const envelope = musicContext.createGain();
+      source.buffer = noiseBuffer;
+      filter.type = type === 'hat' ? 'highpass' : 'bandpass';
+      filter.frequency.value = type === 'hat' ? 7600 : 1900;
+      const duration = type === 'hat' ? .045 : .16;
+      envelope.gain.setValueAtTime(level, startTime);
+      envelope.gain.exponentialRampToValueAtTime(.0001, startTime + duration);
+      source.connect(filter).connect(envelope).connect(musicOutput);
+      source.start(startTime);
+      source.stop(startTime + duration);
+    }
+
+    function playKick(startTime) {
+      const oscillator = musicContext.createOscillator();
+      const envelope = musicContext.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(115, startTime);
+      oscillator.frequency.exponentialRampToValueAtTime(46, startTime + .16);
+      envelope.gain.setValueAtTime(.62, startTime);
+      envelope.gain.exponentialRampToValueAtTime(.0001, startTime + .24);
+      oscillator.connect(envelope).connect(musicOutput);
+      oscillator.start(startTime);
+      oscillator.stop(startTime + .25);
+    }
+
+    function scheduleBeatStep() {
       if (!musicPlaying) return;
-      const [midiNote, duration] = furElise[musicStep];
-      if (midiNote !== null) playPianoNote(midiNote, duration, musicContext.currentTime);
-      musicStep = (musicStep + 1) % furElise.length;
-      musicTimer = window.setTimeout(scheduleMusicNote, duration * 1000);
+      const step = musicStep;
+      const now = musicContext.currentTime;
+
+      if (kickSteps.has(step)) playKick(now);
+      if (snareSteps.has(step)) playDrum('snare', now, .14);
+      playDrum('hat', now, step % 2 === 0 ? .045 : .025);
+      if (step === 0 || step === 8) {
+        const bar = step === 0 ? 0 : 1;
+        playChord(chordProgression[bar], now);
+      }
+      if (step === 0 || step === 6 || step === 8 || step === 14) {
+        const bar = step < 8 ? 0 : 1;
+        const beat = step === 0 || step === 8 ? 0 : 1;
+        playBassNote(bassLine[bar][beat], now);
+      }
+
+      musicStep = (step + 1) % 16;
+      musicTimer = window.setTimeout(scheduleBeatStep, beatStepDuration * 1000);
     }
 
     async function startMusic() {
@@ -404,6 +463,9 @@
       try {
         if (!musicContext) {
           musicContext = new AudioContextType();
+          noiseBuffer = musicContext.createBuffer(1, musicContext.sampleRate, musicContext.sampleRate);
+          const noise = noiseBuffer.getChannelData(0);
+          for (let sample = 0; sample < noise.length; sample++) noise[sample] = Math.random() * 2 - 1;
           musicOutput = musicContext.createGain();
           musicOutput.gain.value = Number(musicVolume.value) / 100;
           musicOutput.connect(musicContext.destination);
@@ -413,8 +475,8 @@
         musicPlaying = true;
         musicPlay.textContent = 'Pause';
         musicPlay.setAttribute('aria-pressed', 'true');
-        musicStatus.textContent = 'Playing Für Elise';
-        scheduleMusicNote();
+        musicStatus.textContent = 'Playing Chill Beat';
+        scheduleBeatStep();
       } catch (error) {
         musicPlaying = false;
         musicPlay.textContent = 'Play';
