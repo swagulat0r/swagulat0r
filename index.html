@@ -8,16 +8,14 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas id="world" aria-hidden="true"></canvas>
-  <div class="cursor-glow" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
   <header class="hero">
     <nav class="site-nav" aria-label="Primary navigation">
-      <a class="brand" href="#" aria-label="FUNG0985 home"><span class="brand-mark">F</span>FUNG0985<span class="brand-flag" role="img" aria-label="Flag of Nigeria"></span></a>
+      <a class="brand" href="#" aria-label="FUNG0985 home"><span class="brand-mark">F</span>FUNG0985<img class="brand-flag" src="assets/nigeria-flag.png" alt="Flag of Nigeria" width="24" height="12"></a>
       <div class="nav-links">
-        <a href="#skills">Skills</a>
-        <a href="#qa">QA</a>
+        <a href="#approach">Approach</a>
+        <a href="#qa">Games</a>
         <a href="#bug-report">Report</a>
         <a href="#moderation">Moderation</a>
         <a href="#events">Events</a>
@@ -50,7 +48,7 @@
     </nav>
 
     <div class="hero-copy">
-      <p class="eyebrow"><span></span> Available for QA work</p>
+      <p class="eyebrow"><span></span> Available for QA, moderation, and event organization</p>
       <h1>I find the bugs<br><em>before players do.</em></h1>
       <p class="hero-description">I’ve tested 21 Roblox games and two games outside Roblox, moderated seven games and communities, and helped organize events. I’m adaptable, active, and professional, and I believe every player deserves to be treated fairly and with respect. I pay close attention during testing, reproduce issues carefully, and explain what I find in clear, useful reports. I enjoy working with others and communicating openly to help make games and communities better for everyone.</p>
       <div class="hero-actions">
@@ -59,15 +57,14 @@
       </div>
     </div>
 
-    <div class="hero-world" aria-label="Interactive QA world">
-      <div class="orbit orbit-one"></div>
-      <div class="orbit orbit-two"></div>
-      <div class="orb">
-        <div class="orb-grid"></div>
-        <div class="orb-core"><span>QA</span></div>
+    <div class="hero-world" aria-label="A sample QA field note">
+      <div class="field-note">
+        <div class="field-note-top"><span class="note-check" aria-hidden="true">✓</span><span>FIELD NOTE / 01</span><span class="note-stamp">QA</span></div>
+        <p class="field-note-title">“It only flickered<br>the first time I switched.”</p>
+        <div class="field-note-rule"><span>ANIME ZERO</span><span>VISUAL / MODERATE</span></div>
+        <p class="field-note-quote">“Flicker only on the first Chisa → Cha swap.”</p>
+        <div class="field-note-footer"><span>OBSERVED</span><span>REPRODUCED</span></div>
       </div>
-      <div class="floating-note note-one"><span>01</span> Tested</div>
-      <div class="floating-note note-two"><span>23</span> Games</div>
     </div>
 
     <div class="hero-stats">
@@ -78,9 +75,9 @@
   </header>
 
   <main>
-    <section id="skills" class="reveal">
+    <section id="approach" class="reveal">
       <p class="section-kicker">01 / Expertise</p>
-      <h2>What I bring to<br>your game.</h2>
+      <h2>What I can<br>help with.</h2>
       <div class="skill-groups">
         <div class="skill-group">
           <h3>Quality assurance</h3>
@@ -91,6 +88,7 @@
             <li>Clear bug reports</li>
             <li>Attention to detail</li>
             <li>Problem solving</li>
+            <li>Able to sign NDAs</li>
           </ul>
         </div>
         <div class="skill-group">
@@ -122,6 +120,12 @@
           <li>Discord</li>
           <li>Notion</li>
           <li>Screen recording</li>
+          <li>Trello</li>
+          <li>Medal</li>
+          <li>Google Slides</li>
+          <li>GitHub</li>
+          <li>OBS Studio</li>
+          <li>Jira</li>
         </ul>
       </div>
     </section>
@@ -134,17 +138,47 @@
     <section id="spotlight" hidden class="reveal">
       <p class="section-kicker">Live data / Roblox</p>
       <h2>Games in the spotlight.</h2>
-      <a id="game" target="_blank" rel="noopener">
-        <strong id="game-name"></strong><br>
-        <span id="game-stats"></span>
-      </a>
-      <p><button id="prev">Previous</button> <button id="pause">Pause</button> <button id="next">Next</button></p>
+      <div id="spotlight-carousel" class="spotlight-carousel" role="group" aria-label="Featured Roblox games">
+        <a id="previous-game" class="spotlight-card spotlight-preview" target="_blank" rel="noopener" aria-label="Previous game preview">
+          <span class="spotlight-card-state">Previous</span>
+          <strong class="spotlight-card-name"></strong>
+          <dl class="spotlight-card-stats">
+            <div><dt>Playing</dt><dd data-stat="playing"></dd></div>
+            <div><dt>Visits</dt><dd data-stat="visits"></dd></div>
+            <div><dt>Favorites</dt><dd data-stat="favorites"></dd></div>
+          </dl>
+        </a>
+        <a id="game" class="spotlight-card spotlight-current" target="_blank" rel="noopener" aria-label="Current featured game">
+          <span id="game-position" class="spotlight-card-state">Now showing</span>
+          <strong id="game-name" class="spotlight-card-name"></strong>
+          <dl class="spotlight-card-stats">
+            <div><dt>Playing</dt><dd data-stat="playing"></dd></div>
+            <div><dt>Visits</dt><dd data-stat="visits"></dd></div>
+            <div><dt>Favorites</dt><dd data-stat="favorites"></dd></div>
+          </dl>
+        </a>
+        <a id="next-game" class="spotlight-card spotlight-preview" target="_blank" rel="noopener" aria-label="Next game preview">
+          <span class="spotlight-card-state">Up next</span>
+          <strong class="spotlight-card-name"></strong>
+          <dl class="spotlight-card-stats">
+            <div><dt>Playing</dt><dd data-stat="playing"></dd></div>
+            <div><dt>Visits</dt><dd data-stat="visits"></dd></div>
+            <div><dt>Favorites</dt><dd data-stat="favorites"></dd></div>
+          </dl>
+        </a>
+      </div>
+      <div class="spotlight-controls" role="group" aria-label="Game carousel controls">
+        <button id="prev" type="button" aria-label="Show previous game">Previous</button>
+        <button id="pause" type="button">Pause</button>
+        <button id="next" type="button" aria-label="Show next game">Next</button>
+      </div>
       <small id="updated"></small>
     </section>
 
     <section id="qa" class="reveal">
       <p class="section-kicker">02 / Experience</p>
       <h2>Games I’ve tested.</h2>
+      <p class="section-intro">A mix of genres and player experiences. Here are 23 games I’ve spent time testing.</p>
       <div class="game-tools">
         <div class="game-filters" role="group" aria-label="Filter games by platform">
           <button type="button" data-game-filter="all" aria-pressed="true">All</button>
@@ -159,7 +193,7 @@
       </div>
       <p id="game-count" class="game-count" aria-live="polite"></p>
       <div class="game-group" data-game-group="roblox">
-        <h3>Roblox <span>01—21</span></h3>
+        <h3>Roblox <span>01-21</span></h3>
         <ul class="tags game-list">
           <li>Anime Zero</li>
           <li>Mole Bonking Simulator</li>
@@ -185,7 +219,7 @@
         </ul>
       </div>
       <div class="game-group" data-game-group="other">
-        <h3>Outside Roblox <span>22—23</span></h3>
+        <h3>Outside Roblox <span>22-23</span></h3>
         <ul class="tags game-list">
           <li>mo.co</li>
           <li>blindshot (on all out)</li>
@@ -193,8 +227,20 @@
       </div>
     </section>
 
+    <section id="qa-process" class="process-section reveal">
+      <p class="section-kicker">03 / How I test</p>
+      <h2>Curiosity, then<br>evidence.</h2>
+      <p class="section-intro">I start by playing for a bit and getting comfortable with the controls. I pay attention to what the game explains and what it expects me to figure out as I go. Once I have a feel for the normal flow, I can tell when something seems out of place. If I notice an issue, I try it again and keep track of what I did.</p>
+      <ol class="process-list">
+        <li><span class="process-number">01</span><div><h3>Get a feel for the game</h3><p>I take a little time to understand the mode, controls, and goal before I focus on a specific feature. I look at the menus and instructions too, especially if they affect how a player is meant to get started.</p><p>That gives me a better sense of what normal looks like. If I’m unsure whether something is broken or just new to me, I check the intended flow before calling it a bug.</p></div></li>
+        <li><span class="process-number">02</span><div><h3>Try the player route</h3><p>I follow the obvious path first, the way someone might during a regular play session. I pay attention to places where the game asks for a choice, changes screens, or hands control back to the player.</p><p>Then I try a few realistic variations, like doing things in a different order, repeating an action, or moving through a step quickly. I’m not trying random combinations just to make the game fail; I’m checking the little detours a player could naturally take.</p></div></li>
+        <li><span class="process-number">03</span><div><h3>Check what feels off</h3><p>If something feels off, I go back and try the same steps again. I change one thing at a time so I can tell what might be causing it, instead of ending up with a different result and no clear reason.</p><p>Some issues only show up on the first attempt or at a particular moment, so I pay attention to when it happens and when it doesn’t. If I can’t reproduce it every time, I still note what I saw and what I was doing.</p></div></li>
+        <li><span class="process-number">04</span><div><h3>Write down what I found</h3><p>I write down the setup, the steps I took, and what I expected compared with what actually happened. I try to be specific enough that someone else can follow along without having to guess what I meant.</p><p>If a screenshot or recording makes the issue easier to understand, I include one. When there’s a fix to try, I run through the same steps again and note whether it worked or if anything else changed.</p></div></li>
+      </ol>
+    </section>
+
     <section id="bug-report" class="card reveal">
-      <p class="section-kicker">03 / Case study</p>
+      <p class="section-kicker">04 / Case study</p>
       <h2>Find it, repeat it, report it.</h2>
       <p class="report-intro">A reproducible visual issue found during a live Anime Zero match. Everything in this report has long been released and can be seen in-game.</p>
       <h3>Screen flickers when swapping from Chisa to Cha</h3>
@@ -222,8 +268,9 @@
     </section>
 
     <section id="moderation" class="reveal">
-      <p class="section-kicker">04 / Moderation</p>
+      <p class="section-kicker">05 / Moderation</p>
       <h2>Keeping communities in order.</h2>
+      <p class="section-intro">A report is a reason to look closer, not proof on its own. I try to keep the room calm, stick to the rules, and be clear about what I can and can’t tell from the information I have. I check the context before deciding what happened, and I don’t want to make a call just because a conversation is getting loud. If something is sensitive or outside what I can handle, I bring in a lead rather than guessing.</p>
       <ul class="tags">
         <li>Car dealership tycoon (Foxzie)</li>
         <li>Unico</li>
@@ -233,6 +280,22 @@
         <li>Pirate Mayhem</li>
         <li>The Bleak (sime interactive)</li>
       </ul>
+      <aside class="moderation-slip" aria-label="Sample moderation desk note">
+        <div class="artifact-topline"><span>MODERATOR'S DESK / SAMPLE</span><span class="moderation-stamp">PAUSE</span></div>
+        <p class="moderation-slip-title">Listen first.<br>Decide fairly.</p>
+        <ol class="moderation-slip-steps">
+          <li><span>01</span><strong>Pause the chat</strong></li>
+          <li><span>02</span><strong>Check the context</strong></li>
+          <li><span>03</span><strong>Use the same rule</strong></li>
+        </ol>
+        <p class="artifact-caption">A small reminder for when a report comes in.</p>
+      </aside>
+      <ol class="moderation-process" aria-label="My moderation thought process">
+        <li><span>01</span><div><h3>Give things a moment to cool down</h3><p>If a conversation starts getting heated, I try to slow it down before more people jump in. I’ll ask people to pause the back-and-forth and, if it helps, move the conversation somewhere quieter.</p><p>I’m clear about which behavior needs to stop without turning it into a public argument. I also try not to embarrass anyone while setting that boundary. When things settle, I can look at what happened and decide what to do next.</p></div></li>
+        <li><span>02</span><div><h3>Find out what happened</h3><p>I check the actual messages or behavior instead of relying only on a summary. If I can, I look at what happened before and after the report too, because a single message can miss important context.</p><p>I give people a chance to explain their side, while keeping the conversation focused on what happened. If some details are still unclear, I keep that in mind instead of treating a guess as a fact.</p></div></li>
+        <li><span>03</span><div><h3>Stick to the same rule</h3><p>I compare what happened with the written rule and try to apply it the same way, whoever is involved. I look at how serious the behavior was and whether it seems like a mistake or something that keeps happening.</p><p>Then I choose a response that fits, rather than going harsher just because people are upset. If the rule or the right response isn’t clear to me, I check with a lead before acting.</p></div></li>
+        <li><span>04</span><div><h3>Make sure no one is left guessing</h3><p>I explain the call calmly and keep it tied to the rule and what happens next. If I’m not sure about the right response, I ask a lead to weigh in instead of guessing. I leave a note for the team so they have enough context if the situation comes up again.</p><p>I share only what’s appropriate, rather than turning someone’s situation into a public discussion. If there’s more to check, I say that instead of promising an answer I don’t have. That way, people know where things stand without me sharing details they don’t need.</p></div></li>
+      </ol>
       <div class="challenge-entry">
         <span class="challenge-label">Interactive scenario / 01</span>
         <h3>Make the fair call.</h3>
@@ -253,12 +316,22 @@
     </section>
 
     <section id="events" class="reveal">
-      <p class="section-kicker">05 / Events</p>
+      <p class="section-kicker">06 / Events</p>
       <h2>Getting players together.</h2>
       <ul class="tags">
         <li>Roblox</li>
         <li>Previously Tower Defenders</li>
       </ul>
+      <aside class="event-run-sheet" aria-label="Sample event run sheet">
+        <div class="artifact-topline"><span>RUN OF SHOW / SAMPLE</span><span class="event-stamp">EVENT 01</span></div>
+        <h3 class="event-run-title">Make it easy to join in.</h3>
+        <ol class="event-run-steps">
+          <li><span>BEFORE</span><p>Post when and where everyone should meet.</p></li>
+          <li><span>START</span><p>Welcome players and repeat the plan.</p></li>
+          <li><span>IF PLANS CHANGE</span><p>Share the update where everyone can find it.</p></li>
+        </ol>
+        <p class="artifact-caption">Clear plan. Friendly start. Room for everyone.</p>
+      </aside>
       <div class="challenge-entry">
         <span class="challenge-label">Interactive scenario / 02</span>
         <h3>Get the event moving.</h3>
@@ -279,7 +352,7 @@
     </section>
 
     <section id="portfolio-quiz" class="quiz-section reveal">
-      <p class="section-kicker">06 / Quick-fire round</p>
+      <p class="section-kicker">07 / Quick-fire round</p>
       <h2>How well do you know my portfolio?</h2>
       <p class="quiz-intro">Five quick questions about the games I’ve tested, the bug I reported, and the communities and events I’ve helped with.</p>
       <div class="quiz-play">
@@ -308,7 +381,7 @@
     <h2>Let’s make it<br><em>play better.</em></h2>
     <div class="contact-links">
       <a href="https://discord.com/" target="_blank" rel="noopener">Discord <strong>bobthefoolo</strong> <span>↗</span></a>
-      <a href="https://www.roblox.com/users/profile" target="_blank" rel="noopener">Roblox <strong>FUNG0985</strong> <span>↗</span></a>
+      <a href="https://www.roblox.com/users/1132219927/profile" target="_blank" rel="noopener">Roblox <strong>FUNG0985</strong> <span>↗</span></a>
     </div>
   </footer>
   <script>
@@ -510,56 +583,6 @@
     $('music-off').addEventListener('click', () => stopMusic(true));
 
     const progress = document.querySelector('.scroll-progress span');
-    const glow = document.querySelector('.cursor-glow');
-    const heroWorld = document.querySelector('.hero-world');
-    const world = $('world');
-    const ctx = world.getContext('2d');
-    let particles = [];
-
-    function sizeWorld() {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      world.width = innerWidth * dpr;
-      world.height = innerHeight * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      particles = Array.from({ length: Math.min(55, Math.floor(innerWidth / 24)) }, () => ({
-        x: Math.random() * innerWidth,
-        y: Math.random() * innerHeight,
-        r: Math.random() * 1.4 + .3,
-        vx: (Math.random() - .5) * .12,
-        vy: (Math.random() - .5) * .12
-      }));
-    }
-
-    function drawWorld() {
-      ctx.clearRect(0, 0, innerWidth, innerHeight);
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0) p.x = innerWidth;
-        if (p.x > innerWidth) p.x = 0;
-        if (p.y < 0) p.y = innerHeight;
-        if (p.y > innerHeight) p.y = 0;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(117,87,255,.24)';
-        ctx.fill();
-      }
-      requestAnimationFrame(drawWorld);
-    }
-
-    sizeWorld();
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) drawWorld();
-    addEventListener('resize', sizeWorld);
-
-    addEventListener('pointermove', event => {
-      glow.style.left = event.clientX + 'px';
-      glow.style.top = event.clientY + 'px';
-      if (matchMedia('(min-width: 901px)').matches) {
-        const x = (event.clientX / innerWidth - .5) * 12;
-        const y = (event.clientY / innerHeight - .5) * -12;
-        heroWorld.style.transform = `rotateX(${y}deg) rotateY(${x}deg)`;
-      }
-    });
 
     addEventListener('scroll', () => {
       const max = document.documentElement.scrollHeight - innerHeight;
@@ -649,7 +672,7 @@
           feedback.dataset.result = correct ? 'correct' : 'incorrect';
           feedback.textContent = correct
             ? 'That’s the fair, clear-headed move.'
-            : 'Not quite—check the context and give everyone a fair chance to be heard.';
+            : 'Not quite. Check the context and give everyone a fair chance to be heard.';
           retry.hidden = false;
           retry.focus();
         });
@@ -666,7 +689,7 @@
       });
     });
 
-    const quizQuestions = [
+    const quizQuestionBank = [
       {
         question: 'Which game is the visual bug report about?',
         choices: ['Anime Zero', 'Anime Rivals', 'Pixel Quest'],
@@ -701,6 +724,16 @@
         answer: 2
       }
     ];
+    function shuffleQuizQuestions() {
+      const shuffled = [...quizQuestionBank];
+      for (let index = shuffled.length - 1; index > 0; index--) {
+        const swapIndex = Math.floor(Math.random() * (index + 1));
+        [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+      }
+      return shuffled;
+    }
+
+    let quizQuestions = shuffleQuizQuestions();
     let quizIndex = 0, quizScore = 0;
     const quizPlay = document.querySelector('.quiz-play');
     const quizOptions = $('quiz-options');
@@ -734,7 +767,7 @@
           $('quiz-progress-bar').style.width = `${((quizIndex + 1) / quizQuestions.length) * 100}%`;
           $('quiz-feedback').textContent = correct
             ? 'That’s right!'
-            : `Not quite—the answer is ${current.choices[current.answer]}.`;
+            : `Not quite. The answer is ${current.choices[current.answer]}.`;
           quizNext.hidden = false;
           quizNext.focus();
         });
@@ -760,6 +793,11 @@
     });
 
     $('quiz-restart').addEventListener('click', () => {
+      const previousFirstQuestion = quizQuestions[0];
+      quizQuestions = shuffleQuizQuestions();
+      if (quizQuestions[0] === previousFirstQuestion) {
+        [quizQuestions[0], quizQuestions[1]] = [quizQuestions[1], quizQuestions[0]];
+      }
       quizIndex = 0;
       quizScore = 0;
       quizPlay.hidden = false;
@@ -770,11 +808,29 @@
     renderQuiz();
 
     function show(step) {
-      i = (i + step + games.length) % games.length;
-      const g = games[i], n = x => x.toLocaleString('en');
-      $('game').href = g.url;
-      $('game-name').textContent = g.name;
-      $('game-stats').textContent = `${n(g.playing)} playing, ${n(g.visits)} visits, ${n(g.favorites)} favorites`;
+      if (!games.length) return;
+      if (step) i = (i + step + games.length) % games.length;
+
+      const current = $('game');
+      const fillCard = (card, game, label) => {
+        card.href = game.url;
+        card.setAttribute('aria-label', `${label}: ${game.name}`);
+        card.querySelector('.spotlight-card-name').textContent = game.name;
+        for (const key of ['playing', 'visits', 'favorites']) {
+          card.querySelector(`[data-stat="${key}"]`).textContent = game[key].toLocaleString('en');
+        }
+      };
+
+      fillCard($('previous-game'), games[(i - 1 + games.length) % games.length], 'Previous game');
+      fillCard(current, games[i], 'Current featured game');
+      fillCard($('next-game'), games[(i + 1) % games.length], 'Next game');
+      $('game-position').textContent = `${String(i + 1).padStart(2, '0')} / ${games.length} · Now showing`;
+
+      current.classList.remove('is-arriving-next', 'is-arriving-previous');
+      if (step) {
+        void current.offsetWidth;
+        current.classList.add(step > 0 ? 'is-arriving-next' : 'is-arriving-previous');
+      }
     }
     const label = () => $('pause').textContent = paused ? 'Play' : 'Pause';
     fetch('stats.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
@@ -795,8 +851,13 @@
     $('prev').onclick = () => show(-1);
     $('next').onclick = () => show(1);
     $('pause').onclick = () => { paused = !paused; label(); };
-    for (const [e, v] of [['mouseenter', true], ['mouseleave', false], ['focus', true], ['blur', false]])
-      $('game').addEventListener(e, () => held = v);
+    const spotlightCarousel = $('spotlight-carousel');
+    spotlightCarousel.addEventListener('mouseenter', () => held = true);
+    spotlightCarousel.addEventListener('mouseleave', () => held = false);
+    spotlightCarousel.addEventListener('focusin', () => held = true);
+    spotlightCarousel.addEventListener('focusout', event => {
+      if (!spotlightCarousel.contains(event.relatedTarget)) held = false;
+    });
   </script>
 </body>
 </html>
