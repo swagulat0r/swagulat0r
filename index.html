@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FUNG0985 | QA, moderation and events</title>
   <meta name="description" content="FUNG0985: game QA testing, moderation and event organization.">
-  <link rel="stylesheet" href="style.css?v=20261231b">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23355747'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23faf8f2'%3EF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=20261231c">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
@@ -49,7 +50,7 @@
 
     <div class="hero-copy">
       <h1>I find the bugs<br><em>before players do.</em></h1>
-      <p class="hero-description">I’ve tested 21 Roblox games and two games outside Roblox, moderated seven games and communities, and helped organize events. I’m adaptable, active, and professional, and I believe every player deserves to be treated fairly and with respect. I pay close attention during testing, reproduce issues carefully, and explain what I find in clear, useful reports. I enjoy working with others and communicating openly to help make games and communities better for everyone.</p>
+      <p class="hero-description">I test games across Roblox and PC, moderate player communities, and help run events. I reproduce issues carefully, write clear reports devs can act on, and handle reports fairly when chat heats up.</p>
       <div class="hero-actions">
         <a class="primary-button" href="#qa">Explore my work <span>↓</span></a>
         <a class="text-button" href="#bug-report">Read a bug report <span>↗</span></a>
@@ -60,9 +61,9 @@
     <div class="hero-world" aria-label="A sample QA field note">
       <div class="field-note">
         <div class="field-note-top"><span class="note-check" aria-hidden="true">✓</span><span>FIELD NOTE / 01</span><span class="note-stamp">QA</span></div>
-        <p class="field-note-title">“It only flickered<br>the first time I switched.”</p>
+        <p class="field-note-title">“It only flickered <br>the first time I switched.”</p>
         <div class="field-note-rule"><span>ANIME ZERO</span><span>VISUAL / MODERATE</span></div>
-        <p class="field-note-quote">“Flicker only on the first Chisa → Cha swap.”</p>
+        <p class="field-note-quote">Story or Infinite · First Chisa → Cha swap in a match.</p>
         <div class="field-note-footer"><span>OBSERVED</span><span>REPRODUCED</span></div>
       </div>
     </div>
@@ -236,18 +237,18 @@
 
     <section id="qa-process" class="process-section reveal">
       <h2>Curiosity, then<br>evidence.</h2>
-      <p class="section-intro">I start by playing for a bit and getting comfortable with the controls. I pay attention to what the game explains and what it expects me to figure out as I go. Once I have a feel for the normal flow, I can tell when something seems out of place. If I notice an issue, I try it again and keep track of what I did.</p>
+      <p class="section-intro">I play normally first to learn what the game expects from a player. Once I know the usual flow, anything out of place stands out. When I spot a bug, I repeat the steps and write down what changed.</p>
       <ol class="process-list">
-        <li><span class="process-number">01</span><div><h3>Get a feel for the game</h3><p>I take a little time to understand the mode, controls, and goal before I focus on a specific feature. I look at the menus and instructions too, especially if they affect how a player is meant to get started.</p><p>That gives me a better sense of what normal looks like. If I’m unsure whether something is broken or just new to me, I check the intended flow before calling it a bug.</p></div></li>
-        <li><span class="process-number">02</span><div><h3>Try the player route</h3><p>I follow the obvious path first, the way someone might during a regular play session. I pay attention to places where the game asks for a choice, changes screens, or hands control back to the player.</p><p>Then I try a few realistic variations, like doing things in a different order, repeating an action, or moving through a step quickly. I’m not trying random combinations just to make the game fail; I’m checking the little detours a player could naturally take.</p></div></li>
-        <li><span class="process-number">03</span><div><h3>Check what feels off</h3><p>If something feels off, I go back and try the same steps again. I change one thing at a time so I can tell what might be causing it, instead of ending up with a different result and no clear reason.</p><p>Some issues only show up on the first attempt or at a particular moment, so I pay attention to when it happens and when it doesn’t. If I can’t reproduce it every time, I still note what I saw and what I was doing.</p></div></li>
-        <li><span class="process-number">04</span><div><h3>Write down what I found</h3><p>I write down the setup, the steps I took, and what I expected compared with what actually happened. I try to be specific enough that someone else can follow along without having to guess what I meant.</p><p>If a screenshot or recording makes the issue easier to understand, I include one. When there’s a fix to try, I run through the same steps again and note whether it worked or if anything else changed.</p></div></li>
+        <li><span class="process-number">01</span><div><h3>Get a feel for the game</h3><p>I learn the mode, controls, menus, and goals before focusing on one feature. That way I can tell an intended mechanic from a broken one.</p></div></li>
+        <li><span class="process-number">02</span><div><h3>Try the player route</h3><p>I take the standard path first, paying attention to prompts, screen transitions, and control handoffs. Then I test realistic detours: doing steps out of order, repeating an action, or moving through menus quickly.</p></div></li>
+        <li><span class="process-number">03</span><div><h3>Check what feels off</h3><p>I repeat the steps while changing one detail at a time to narrow down the trigger. If a bug only happens once or intermittently, I note the exact timing and what I did right before it.</p></div></li>
+        <li><span class="process-number">04</span><div><h3>Write down what I found</h3><p>I include the setup, exact steps, expected result, and what actually happened, plus a clip or screenshot when helpful. When a fix ships, I rerun the same steps to confirm it.</p></div></li>
       </ol>
     </section>
 
     <section id="bug-report" class="card reveal">
       <h2>Find it, repeat it, report it.</h2>
-      <p class="report-intro">A reproducible visual issue found during a live Anime Zero match. Everything in this report has long been released and can be seen in-game.</p>
+      <p class="report-intro">A visual bug I found during a live Anime Zero match. Everything here has been released and is visible in-game.</p>
       <h3>Screen flickers when swapping from Chisa to Cha</h3>
       <div class="report-meta" aria-label="Bug report details">
         <span><small>Game</small>Anime Zero</span>
@@ -255,7 +256,7 @@
         <span><small>Type</small>Visual bug</span>
       </div>
       <h4>Description</h4>
-      <p>I equipped both Chisa and Cha and when I swapped from Chisa to Cha, my screen started to flicker. I tried switching the combination and went from Cha to Chisa instead but I didn’t experience the flickering. I also didn’t experience the flickering when switching for a second time from Chisa to Cha in the same match. So it only happens when you FIRST switch from Chisa to Cha in a match.</p>
+      <p>With both Chisa and Cha equipped, swapping from Chisa to Cha made the screen flicker. Swapping from Cha to Chisa did not trigger it, and a second Chisa → Cha swap in the same match looked normal. The flicker only happens on the first Chisa → Cha swap of a match.</p>
       <h4>Replication</h4>
       <ol class="test-steps">
         <li>Equip Chisa as your first slot and Cha as your second slot.</li>
@@ -265,16 +266,16 @@
       <details class="report-notes">
         <summary>Additional test notes</summary>
         <ul>
-          <li>First video is when I gave it a bit more time for everything to load properly so I could reach the final verdict.</li>
-          <li>2nd video is when I switched the order and attempted to switch from Cha to Chisa but didn’t experience the bug.</li>
-          <li>3rd video is when I first encountered the bug and gave everything about 30 seconds to load.</li>
+          <li>Test 1 (original clip): gave assets extra time to load before swapping to confirm the flicker persisted.</li>
+          <li>Test 2 (original clip): reversed the order (Cha → Chisa) and could not reproduce the flicker.</li>
+          <li>Test 3 (original clip): first encounter, after waiting roughly 30 seconds for the match to finish loading.</li>
         </ul>
       </details>
     </section>
 
     <section id="moderation" class="reveal">
       <h2>Keeping communities in order.</h2>
-      <p class="section-intro">A report is a reason to look closer, not proof on its own. I try to keep the room calm, stick to the rules, and be clear about what I can and can’t tell from the information I have. I check the context before deciding what happened, and I don’t want to make a call just because a conversation is getting loud. If something is sensitive or outside what I can handle, I bring in a lead rather than guessing.</p>
+      <p class="section-intro">When a report comes in, I slow the room down, read the full context, and apply the written rules the same way for everyone. If something is sensitive or unclear, I loop in a lead.</p>
       <ul class="tags">
         <li>Car dealership tycoon (Foxzie)</li>
         <li>Unico</li>
@@ -284,26 +285,14 @@
         <li>Pirate Mayhem</li>
         <li>The Bleak (sime interactive)</li>
       </ul>
-      <aside class="moderation-slip" aria-label="Sample moderation desk note">
-        <div class="artifact-topline"><span>MODERATOR'S DESK / SAMPLE</span><span class="moderation-stamp">PAUSE</span></div>
-        <p class="moderation-slip-title">Listen first.<br>Decide fairly.</p>
-        <ol class="moderation-slip-steps">
-          <li><span>01</span><strong>Pause the chat</strong></li>
-          <li><span>02</span><strong>Check the context</strong></li>
-          <li><span>03</span><strong>Use the same rule</strong></li>
-        </ol>
-        <p class="artifact-caption">A small reminder for when a report comes in.</p>
-      </aside>
       <ol class="moderation-process" aria-label="My moderation thought process">
-        <li><span>01</span><div><h3>Give things a moment to cool down</h3><p>If a conversation starts getting heated, I try to slow it down before more people jump in. I’ll ask people to pause the back-and-forth and, if it helps, move the conversation somewhere quieter.</p><p>I’m clear about which behavior needs to stop without turning it into a public argument. I also try not to embarrass anyone while setting that boundary. When things settle, I can look at what happened and decide what to do next.</p></div></li>
-        <li><span>02</span><div><h3>Find out what happened</h3><p>I check the actual messages or behavior instead of relying only on a summary. If I can, I look at what happened before and after the report too, because a single message can miss important context.</p><p>I give people a chance to explain their side, while keeping the conversation focused on what happened. If some details are still unclear, I keep that in mind instead of treating a guess as a fact.</p></div></li>
-        <li><span>03</span><div><h3>Stick to the same rule</h3><p>I compare what happened with the written rule and try to apply it the same way, whoever is involved. I look at how serious the behavior was and whether it seems like a mistake or something that keeps happening.</p><p>Then I choose a response that fits, rather than going harsher just because people are upset. If the rule or the right response isn’t clear to me, I check with a lead before acting.</p></div></li>
-        <li><span>04</span><div><h3>Make sure no one is left guessing</h3><p>I explain the call calmly and keep it tied to the rule and what happens next. If I’m not sure about the right response, I ask a lead to weigh in instead of guessing. I leave a note for the team so they have enough context if the situation comes up again.</p><p>I share only what’s appropriate, rather than turning someone’s situation into a public discussion. If there’s more to check, I say that instead of promising an answer I don’t have. That way, people know where things stand without me sharing details they don’t need.</p></div></li>
+        <li><span>01</span><div><h3>Cool things down</h3><p>If chat gets heated, I ask everyone to pause or move somewhere quieter. I state which behavior needs to stop calmly and keep people from being singled out publicly.</p></div></li>
+        <li><span>02</span><div><h3>Check the full context</h3><p>I read the messages before and after the report and let each person share their side. Anything still uncertain stays flagged as uncertain.</p></div></li>
+        <li><span>03</span><div><h3>Apply the same rule</h3><p>I match the action to the written rule, weighing severity and whether it looks like a first mistake or a repeat issue. If the right call is unclear, I check with a lead first.</p></div></li>
+        <li><span>04</span><div><h3>Follow up clearly</h3><p>I explain the decision and next steps calmly, share only what belongs in that channel, and leave a brief note so the rest of the mod team has context.</p></div></li>
       </ol>
       <div class="challenge-entry">
-        <span class="challenge-label">Interactive scenario / 01</span>
-        <h3>Make the fair call.</h3>
-        <p>Step into a quick moderation moment and choose how you’d handle it.</p>
+        <h3>Try a quick moderation call.</h3>
         <button class="challenge-start" type="button" aria-expanded="false" aria-controls="moderation-game">Start moderation mini-game <span>↗</span></button>
       </div>
       <div id="moderation-game" class="mini-game" hidden>
@@ -325,20 +314,16 @@
         <li>Roblox</li>
         <li>Previously Tower Defenders</li>
       </ul>
-      <aside class="event-run-sheet" aria-label="Sample event run sheet">
-        <div class="artifact-topline"><span>RUN OF SHOW / SAMPLE</span><span class="event-stamp">EVENT 01</span></div>
-        <h3 class="event-run-title">Make it easy to join in.</h3>
+      <div class="event-run-sheet" aria-label="Sample event run sheet">
+        <div class="artifact-topline"><span>RUN OF SHOW</span><span class="event-stamp">EVENT 01</span></div>
         <ol class="event-run-steps">
           <li><span>BEFORE</span><p>Post when and where everyone should meet.</p></li>
           <li><span>START</span><p>Welcome players and repeat the plan.</p></li>
           <li><span>IF PLANS CHANGE</span><p>Share the update where everyone can find it.</p></li>
         </ol>
-        <p class="artifact-caption">Clear plan. Friendly start. Room for everyone.</p>
-      </aside>
+      </div>
       <div class="challenge-entry">
-        <span class="challenge-label">Interactive scenario / 02</span>
-        <h3>Get the event moving.</h3>
-        <p>Take on a quick event-planning moment inspired by bringing players together.</p>
+        <h3>Try a quick event-planning call.</h3>
         <button class="challenge-start" type="button" aria-expanded="false" aria-controls="events-game">Start event mini-game <span>↗</span></button>
       </div>
       <div id="events-game" class="mini-game" hidden>
