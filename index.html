@@ -48,13 +48,13 @@
     </nav>
 
     <div class="hero-copy">
-      <p class="eyebrow"><span></span> Available for QA, moderation, and event organization</p>
       <h1>I find the bugs<br><em>before players do.</em></h1>
       <p class="hero-description">I’ve tested 21 Roblox games and two games outside Roblox, moderated seven games and communities, and helped organize events. I’m adaptable, active, and professional, and I believe every player deserves to be treated fairly and with respect. I pay close attention during testing, reproduce issues carefully, and explain what I find in clear, useful reports. I enjoy working with others and communicating openly to help make games and communities better for everyone.</p>
       <div class="hero-actions">
         <a class="primary-button" href="#qa">Explore my work <span>↓</span></a>
         <a class="text-button" href="#bug-report">Read a bug report <span>↗</span></a>
       </div>
+      <p class="hero-status"><span aria-hidden="true"></span>Available for QA, moderation, and event organization</p>
     </div>
 
     <div class="hero-world" aria-label="A sample QA field note">
@@ -76,7 +76,6 @@
 
   <main>
     <section id="approach" class="reveal">
-      <p class="section-kicker">01 / Expertise</p>
       <h2>I notice the little things.<br>I show up for players.</h2>
       <div class="skill-groups">
         <div class="skill-group">
@@ -136,47 +135,55 @@
     </div>
 
     <section id="spotlight" hidden class="reveal">
-      <p class="section-kicker">Live data / Roblox</p>
       <h2>Games in the spotlight.</h2>
-      <div id="spotlight-carousel" class="spotlight-carousel" role="group" aria-label="Featured Roblox games">
-        <a id="previous-game" class="spotlight-card spotlight-preview" target="_blank" rel="noopener" aria-label="Previous game preview">
-          <span class="spotlight-card-state">Previous</span>
-          <strong class="spotlight-card-name"></strong>
-          <dl class="spotlight-card-stats">
-            <div><dt>Playing</dt><dd data-stat="playing"></dd></div>
-            <div><dt>Visits</dt><dd data-stat="visits"></dd></div>
-            <div><dt>Favorites</dt><dd data-stat="favorites"></dd></div>
-          </dl>
+      <div class="spotlight-stage">
+        <div id="spotlight-carousel" class="spotlight-carousel" role="group" aria-label="Featured Roblox games">
+        <a id="previous-game" class="spotlight-card spotlight-preview" target="_blank" rel="noopener" aria-label="Previous game">
+          <span class="spotlight-shot"><img class="spotlight-image" alt="" loading="lazy" decoding="async" width="800" height="450"></span>
+          <span class="spotlight-card-body">
+            <span class="spotlight-card-state">Previous</span>
+            <strong class="spotlight-card-name"></strong>
+            <dl class="spotlight-card-stats">
+              <div><dt>Playing</dt><dd data-stat="playing"></dd></div>
+              <div><dt>Visits</dt><dd data-stat="visits"></dd></div>
+              <div><dt>Favorites</dt><dd data-stat="favorites"></dd></div>
+            </dl>
+          </span>
         </a>
-        <a id="game" class="spotlight-card spotlight-current" target="_blank" rel="noopener" aria-label="Current featured game">
-          <span id="game-position" class="spotlight-card-state">Now showing</span>
-          <strong id="game-name" class="spotlight-card-name"></strong>
-          <dl class="spotlight-card-stats">
-            <div><dt>Playing</dt><dd data-stat="playing"></dd></div>
-            <div><dt>Visits</dt><dd data-stat="visits"></dd></div>
-            <div><dt>Favorites</dt><dd data-stat="favorites"></dd></div>
-          </dl>
+        <div class="spotlight-current-wrap">
+          <a id="game" class="spotlight-card spotlight-current" target="_blank" rel="noopener" aria-label="Now showing game">
+            <span class="spotlight-shot"><img class="spotlight-image" alt="" loading="lazy" decoding="async" width="800" height="450"></span>
+            <span class="spotlight-card-body">
+              <span id="game-position" class="spotlight-card-state">Now showing</span>
+              <strong class="spotlight-card-name"></strong>
+              <dl class="spotlight-card-stats">
+                <div><dt>Playing</dt><dd data-stat="playing"></dd></div>
+                <div><dt>Visits</dt><dd data-stat="visits"></dd></div>
+                <div><dt>Favorites</dt><dd data-stat="favorites"></dd></div>
+              </dl>
+            </span>
+          </a>
+        <button id="prev" class="spotlight-arrow spotlight-arrow-prev" type="button" aria-label="Show previous game"><span aria-hidden="true">&#8249;</span></button>
+        <button id="next" class="spotlight-arrow spotlight-arrow-next" type="button" aria-label="Show next game"><span aria-hidden="true">&#8250;</span></button>
+        </div>
+        <a id="next-game" class="spotlight-card spotlight-preview" target="_blank" rel="noopener" aria-label="Next game">
+          <span class="spotlight-shot"><img class="spotlight-image" alt="" loading="lazy" decoding="async" width="800" height="450"></span>
+          <span class="spotlight-card-body">
+            <span class="spotlight-card-state">Next</span>
+            <strong class="spotlight-card-name"></strong>
+            <dl class="spotlight-card-stats">
+              <div><dt>Playing</dt><dd data-stat="playing"></dd></div>
+              <div><dt>Visits</dt><dd data-stat="visits"></dd></div>
+              <div><dt>Favorites</dt><dd data-stat="favorites"></dd></div>
+            </dl>
+          </span>
         </a>
-        <a id="next-game" class="spotlight-card spotlight-preview" target="_blank" rel="noopener" aria-label="Next game preview">
-          <span class="spotlight-card-state">Up next</span>
-          <strong class="spotlight-card-name"></strong>
-          <dl class="spotlight-card-stats">
-            <div><dt>Playing</dt><dd data-stat="playing"></dd></div>
-            <div><dt>Visits</dt><dd data-stat="visits"></dd></div>
-            <div><dt>Favorites</dt><dd data-stat="favorites"></dd></div>
-          </dl>
-        </a>
-      </div>
-      <div class="spotlight-controls" role="group" aria-label="Game carousel controls">
-        <button id="prev" type="button" aria-label="Show previous game">Previous</button>
-        <button id="pause" type="button">Pause</button>
-        <button id="next" type="button" aria-label="Show next game">Next</button>
+        </div>
       </div>
       <small id="updated"></small>
     </section>
 
     <section id="qa" class="reveal">
-      <p class="section-kicker">02 / Experience</p>
       <h2>Games I’ve tested.</h2>
       <p class="section-intro">A mix of genres and player experiences. Here are 23 games I’ve spent time testing.</p>
       <div class="game-tools">
@@ -193,42 +200,41 @@
       </div>
       <p id="game-count" class="game-count" aria-live="polite"></p>
       <div class="game-group" data-game-group="roblox">
-        <h3>Roblox <span>01-21</span></h3>
+        <h3>Roblox</h3>
         <ul class="tags game-list">
-          <li>Anime Zero</li>
-          <li>Mole Bonking Simulator</li>
-          <li>Slap Duels</li>
-          <li>Rensselaer County</li>
-          <li>Anime Rivals</li>
-          <li>Survive Overnight in a Mega Store</li>
-          <li>Pixel Tower Defense</li>
-          <li>Pixel Quest</li>
-          <li>Be a Thief/Thief Sim</li>
-          <li>Night Shift</li>
-          <li>Busy Business</li>
-          <li>Timber</li>
-          <li>Steal a Gubby</li>
-          <li>Steal a 99 Nights in the Forest</li>
-          <li>Sword Mayhem</li>
-          <li>Pirate Mayhem</li>
-          <li>Amazing!</li>
-          <li>Slide House Tumble</li>
-          <li>Power High</li>
-          <li>Weenie Inc</li>
-          <li>Hide</li>
+          <li><span class="game-icon"><img src="assets/games/icon-114574503491412.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></span><span class="game-name">Anime Zero</span></li>
+          <li><span class="game-icon"><img src="assets/games/icon-5091168206.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></span><span class="game-name">Mole Bonking Simulator</span></li>
+          <li><span class="game-icon"><img src="assets/games/icon-139766023909499.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></span><span class="game-name">Slap Duels</span></li>
+          <li><span class="game-icon"><img src="assets/games/icon-4637668954.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></span><span class="game-name">Rensselaer County</span></li>
+          <li><span class="game-icon game-icon-letter" aria-hidden="true">AR</span><span class="game-name">Anime Rivals</span></li>
+          <li><span class="game-icon"><img src="assets/games/icon-127380660530951.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></span><span class="game-name">Survive Overnight in a Mega Store</span></li>
+          <li><span class="game-icon game-icon-letter" aria-hidden="true">PT</span><span class="game-name">Pixel Tower Defense</span></li>
+          <li><span class="game-icon"><img src="assets/games/icon-80003276594057.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></span><span class="game-name">Pixel Quest</span></li>
+          <li><span class="game-icon"><img src="assets/games/icon-109986915750862.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></span><span class="game-name">Be a Thief/Thief Sim</span></li>
+          <li><span class="game-icon"><img src="assets/games/icon-16898395158.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></span><span class="game-name">Night Shift</span></li>
+          <li><span class="game-icon"><img src="assets/games/icon-10914683361.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></span><span class="game-name">Busy Business</span></li>
+          <li><span class="game-icon"><img src="assets/games/icon-6897226634.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></span><span class="game-name">Timber</span></li>
+          <li><span class="game-icon game-icon-letter" aria-hidden="true">SG</span><span class="game-name">Steal a Gubby</span></li>
+          <li><span class="game-icon"><img src="assets/games/icon-129120090783933.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></span><span class="game-name">Steal a 99 Nights in the Forest</span></li>
+          <li><span class="game-icon"><img src="assets/games/icon-91337908259795.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></span><span class="game-name">Sword Mayhem</span></li>
+          <li><span class="game-icon"><img src="assets/games/icon-110823256031006.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></span><span class="game-name">Pirate Mayhem</span></li>
+          <li><span class="game-icon"><img src="assets/games/icon-118510517937460.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></span><span class="game-name">Amazing!</span></li>
+          <li><span class="game-icon"><img src="assets/games/icon-8438158667.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></span><span class="game-name">Slide House Tumble</span></li>
+          <li><span class="game-icon game-icon-letter" aria-hidden="true">PH</span><span class="game-name">Power High</span></li>
+          <li><span class="game-icon"><img src="assets/games/icon-11748734811.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></span><span class="game-name">Weenie Inc</span></li>
+          <li><span class="game-icon"><img src="assets/games/icon-92556658033628.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></span><span class="game-name">Hide</span></li>
         </ul>
       </div>
       <div class="game-group" data-game-group="other">
-        <h3>Outside Roblox <span>22-23</span></h3>
+        <h3>Outside Roblox</h3>
         <ul class="tags game-list">
-          <li>mo.co</li>
-          <li>blindshot (on all out)</li>
+          <li><span class="game-icon game-icon-letter" aria-hidden="true">MC</span><span class="game-name">mo.co</span></li>
+          <li><span class="game-icon game-icon-letter" aria-hidden="true">BS</span><span class="game-name">blindshot (on all out)</span></li>
         </ul>
       </div>
     </section>
 
     <section id="qa-process" class="process-section reveal">
-      <p class="section-kicker">03 / How I test</p>
       <h2>Curiosity, then<br>evidence.</h2>
       <p class="section-intro">I start by playing for a bit and getting comfortable with the controls. I pay attention to what the game explains and what it expects me to figure out as I go. Once I have a feel for the normal flow, I can tell when something seems out of place. If I notice an issue, I try it again and keep track of what I did.</p>
       <ol class="process-list">
@@ -240,7 +246,6 @@
     </section>
 
     <section id="bug-report" class="card reveal">
-      <p class="section-kicker">04 / Case study</p>
       <h2>Find it, repeat it, report it.</h2>
       <p class="report-intro">A reproducible visual issue found during a live Anime Zero match. Everything in this report has long been released and can be seen in-game.</p>
       <h3>Screen flickers when swapping from Chisa to Cha</h3>
@@ -268,7 +273,6 @@
     </section>
 
     <section id="moderation" class="reveal">
-      <p class="section-kicker">05 / Moderation</p>
       <h2>Keeping communities in order.</h2>
       <p class="section-intro">A report is a reason to look closer, not proof on its own. I try to keep the room calm, stick to the rules, and be clear about what I can and can’t tell from the information I have. I check the context before deciding what happened, and I don’t want to make a call just because a conversation is getting loud. If something is sensitive or outside what I can handle, I bring in a lead rather than guessing.</p>
       <ul class="tags">
@@ -316,7 +320,6 @@
     </section>
 
     <section id="events" class="reveal">
-      <p class="section-kicker">06 / Events</p>
       <h2>Getting players together.</h2>
       <ul class="tags">
         <li>Roblox</li>
@@ -352,7 +355,6 @@
     </section>
 
     <section id="portfolio-quiz" class="quiz-section reveal">
-      <p class="section-kicker">07 / Quick-fire round</p>
       <h2>How well do you know my portfolio?</h2>
       <p class="quiz-intro">Five quick questions about the games I’ve tested, the bug I reported, and the communities and events I’ve helped with.</p>
       <div class="quiz-play">
@@ -377,7 +379,6 @@
   </main>
 
   <footer id="contact" class="reveal">
-    <p class="section-kicker">Have a project in mind?</p>
     <h2>Let’s make it<br><em>play better.</em></h2>
     <div class="contact-links">
       <a href="https://discord.com/" target="_blank" rel="noopener">Discord <strong>bobthefoolo</strong> <span>↗</span></a>
@@ -386,7 +387,7 @@
   </footer>
   <script>
     const $ = id => document.getElementById(id);
-    let games = [], i = 0, paused = matchMedia('(prefers-reduced-motion: reduce)').matches, held = false;
+    let games = [], i = 0;
     let musicContext = null, musicOutput = null, noiseBuffer = null;
     let musicPlaying = false, musicTimer = 0, musicStep = 0;
     const beatStepDuration = 60 / 78 / 2;
@@ -816,6 +817,11 @@
         card.href = game.url;
         card.setAttribute('aria-label', `${label}: ${game.name}`);
         card.querySelector('.spotlight-card-name').textContent = game.name;
+        const placeId = game.url.split('/').filter(Boolean).pop();
+        const image = card.querySelector('.spotlight-image');
+        image.onerror = () => { image.onerror = null; image.src = `assets/games/icon-${placeId}.webp`; };
+        image.src = `assets/games/thumb-${placeId}.webp`;
+        image.alt = `${game.name} on Roblox`;
         for (const key of ['playing', 'visits', 'favorites']) {
           card.querySelector(`[data-stat="${key}"]`).textContent = game[key].toLocaleString('en');
         }
@@ -832,7 +838,6 @@
         current.classList.add(step > 0 ? 'is-arriving-next' : 'is-arriving-previous');
       }
     }
-    const label = () => $('pause').textContent = paused ? 'Play' : 'Pause';
     fetch('stats.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
       games = d.games;
       $('stats-loading').hidden = true;
@@ -843,20 +848,15 @@
       }
       $('spotlight').hidden = false;
       $('updated').textContent = 'Stats last updated ' + new Date(d.updated).toLocaleString();
-      show(0); label();
-      setInterval(() => { if (!paused && !held) show(1); }, 5000);
+      show(0);
     }).catch(() => {
       $('stats-loading').innerHTML = '<span>Game stats are unavailable.</span>';
     });
     $('prev').onclick = () => show(-1);
     $('next').onclick = () => show(1);
-    $('pause').onclick = () => { paused = !paused; label(); };
-    const spotlightCarousel = $('spotlight-carousel');
-    spotlightCarousel.addEventListener('mouseenter', () => held = true);
-    spotlightCarousel.addEventListener('mouseleave', () => held = false);
-    spotlightCarousel.addEventListener('focusin', () => held = true);
-    spotlightCarousel.addEventListener('focusout', event => {
-      if (!spotlightCarousel.contains(event.relatedTarget)) held = false;
+    $('spotlight-carousel').addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); show(-1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); show(1); }
     });
   </script>
 </body>
