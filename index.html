@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FUNG0985 | QA, moderation and events</title>
   <meta name="description" content="FUNG0985: game QA testing, moderation and event organization.">
-  <link rel="stylesheet" href="style.css?v=20261231">
+  <link rel="stylesheet" href="style.css?v=20261231b">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
@@ -381,9 +381,10 @@
   <footer id="contact" class="reveal">
     <h2>Let’s make it<br><em>play better.</em></h2>
     <div class="contact-links">
-      <a href="https://discord.com/" target="_blank" rel="noopener">Discord <strong>bobthefoolo</strong> <span>↗</span></a>
+      <button id="discord-copy" class="contact-copy" type="button" data-copy="bobthefoolo" aria-label="Copy Discord username bobthefoolo">Discord <strong>bobthefoolo</strong> <span class="contact-copy-indicator" aria-hidden="true">Copy</span></button>
       <a href="https://www.roblox.com/users/1132219927/profile" target="_blank" rel="noopener">Roblox <strong>FUNG0985</strong> <span>↗</span></a>
     </div>
+    <p id="contact-status" class="sr-only" role="status" aria-live="polite"></p>
   </footer>
   <script>
     const $ = id => document.getElementById(id);
@@ -857,6 +858,48 @@
     $('spotlight-carousel').addEventListener('keydown', event => {
       if (event.key === 'ArrowLeft') { event.preventDefault(); show(-1); }
       if (event.key === 'ArrowRight') { event.preventDefault(); show(1); }
+    });
+
+    const discordCopy = $('discord-copy');
+    const contactStatus = $('contact-status');
+    let discordCopyTimer = 0;
+
+    async function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.append(textarea);
+      textarea.select();
+      const copied = document.execCommand('copy');
+      textarea.remove();
+      if (!copied) throw new Error('Clipboard copy unavailable');
+    }
+
+    discordCopy.addEventListener('click', async () => {
+      const handle = discordCopy.dataset.copy;
+      const indicator = discordCopy.querySelector('.contact-copy-indicator');
+      window.clearTimeout(discordCopyTimer);
+      try {
+        await copyText(handle);
+        discordCopy.classList.add('is-copied');
+        indicator.textContent = 'Copied!';
+        contactStatus.textContent = `Copied Discord username ${handle}.`;
+      } catch {
+        discordCopy.classList.remove('is-copied');
+        indicator.textContent = 'Copy failed';
+        contactStatus.textContent = `Could not copy automatically. Discord username is ${handle}.`;
+      }
+      discordCopyTimer = window.setTimeout(() => {
+        discordCopy.classList.remove('is-copied');
+        indicator.textContent = 'Copy';
+        contactStatus.textContent = '';
+      }, 2200);
     });
   </script>
 </body>

@@ -493,13 +493,34 @@ footer .section-kicker { color: var(--lime); }
 footer h2 { color: var(--surface); }
 footer h2 em { color: var(--lime); }
 .contact-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 34px; }
-.contact-links a { display: grid; grid-template-columns: 1fr auto; padding: 15px 3px; border-top: 1px solid rgba(250, 248, 242, .32); color: var(--surface); font-size: .73rem; text-decoration: none; }
-.contact-links a strong { grid-column: 1; margin-top: 4px; font-size: .95rem; }
-.contact-links a span { grid-row: 1 / 3; grid-column: 2; color: var(--lime); }
-.contact-links a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.contact-links a,
+.contact-links .contact-copy {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  width: 100%;
+  padding: 15px 3px;
+  border: 0;
+  border-top: 1px solid rgba(250, 248, 242, .32);
+  border-radius: 0;
+  color: var(--surface);
+  background: transparent;
+  font: 400 .73rem/1.65 var(--sans);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.contact-links a strong,
+.contact-links .contact-copy strong { grid-column: 1; margin-top: 4px; font-size: .95rem; font-weight: 700; }
+.contact-links a span,
+.contact-links .contact-copy span { grid-row: 1 / 3; grid-column: 2; align-self: start; color: var(--lime); }
+.contact-links a:hover strong,
+.contact-links .contact-copy:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.contact-links .contact-copy:hover { color: var(--surface); background: transparent; border-color: rgba(250, 248, 242, .32); border-top-color: var(--lime); }
+.contact-links .contact-copy.is-copied { border-top-color: var(--lime); }
+.contact-links .contact-copy .contact-copy-indicator { font: 500 .64rem 'DM Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
 
 a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-main .quiz-section a:focus-visible, main .quiz-section button:focus-visible, footer a:focus-visible { outline-color: var(--lime); }
+main .quiz-section a:focus-visible, main .quiz-section button:focus-visible, footer a:focus-visible, footer button:focus-visible { outline-color: var(--lime); }
 
 @media (max-width: 1050px) {
   #spotlight-carousel { grid-template-columns: minmax(0, 1fr); }
