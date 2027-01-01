@@ -242,7 +242,63 @@
 
     <section id="moderation">
       <h2>Moderation</h2>
-      <p class="section-intro">Communities: Car Dealership Tycoon (Foxzie), Unico, The British Army, Mole Bonking Simulator, Sword Mayhem, Pirate Mayhem, and The Bleak (sime interactive).</p>
+      <div id="moderation-carousel" class="moderation-carousel" role="region" aria-roledescription="carousel" aria-label="Moderation communities" tabindex="0">
+        <div class="moderation-slides">
+          <article class="moderation-slide mod-car" aria-label="Car Dealership Tycoon">
+            <div class="moderation-slide-content">
+              <h3>Car Dealership Tycoon</h3>
+              <a href="https://www.roblox.com/games/1554960397/Car-Dealership-Tycoon" target="_blank" rel="noopener">Roblox game</a>
+            </div>
+          </article>
+          <article class="moderation-slide mod-unico" aria-label="Unico" hidden>
+            <div class="moderation-slide-content">
+              <h3>Unico</h3>
+              <a href="https://discord.gg/unico" target="_blank" rel="noopener">Discord server</a>
+            </div>
+          </article>
+          <article class="moderation-slide mod-army" aria-label="The British Army" hidden>
+            <div class="moderation-slide-content">
+              <h3>The British Army</h3>
+              <div class="moderation-slide-links">
+                <a href="https://discord.gg/britisharmy" target="_blank" rel="noopener">Discord server</a>
+                <a href="https://www.roblox.com/games/79083758311548/BRITISH-ARMY" target="_blank" rel="noopener">Roblox game</a>
+              </div>
+            </div>
+          </article>
+          <article class="moderation-slide mod-mole" aria-label="Mole Bonking Simulator" hidden>
+            <img class="moderation-slide-image" src="assets/games/thumb-5091168206.webp" alt="" width="800" height="450" loading="lazy">
+            <div class="moderation-slide-content">
+              <h3>Mole Bonking Simulator</h3>
+              <a href="https://www.roblox.com/games/5091168206" target="_blank" rel="noopener">Roblox game</a>
+            </div>
+          </article>
+          <article class="moderation-slide mod-sword" aria-label="Sword Mayhem" hidden>
+            <img class="moderation-slide-image" src="assets/games/thumb-91337908259795.webp" alt="" width="800" height="450" loading="lazy">
+            <div class="moderation-slide-content">
+              <h3>Sword Mayhem</h3>
+              <a href="https://www.roblox.com/games/91337908259795" target="_blank" rel="noopener">Roblox game</a>
+            </div>
+          </article>
+          <article class="moderation-slide mod-pirate" aria-label="Pirate Mayhem" hidden>
+            <img class="moderation-slide-image" src="assets/games/thumb-110823256031006.webp" alt="" width="800" height="450" loading="lazy">
+            <div class="moderation-slide-content">
+              <h3>Pirate Mayhem</h3>
+              <a href="https://www.roblox.com/games/110823256031006" target="_blank" rel="noopener">Roblox game</a>
+            </div>
+          </article>
+          <article class="moderation-slide mod-bleak" aria-label="The Bleak" hidden>
+            <div class="moderation-slide-content">
+              <h3>The Bleak</h3>
+              <a href="https://www.roblox.com/games/127962920034579/THE-BLEAK" target="_blank" rel="noopener">Roblox game</a>
+            </div>
+          </article>
+        </div>
+        <div class="moderation-carousel-controls">
+          <button id="moderation-previous" type="button" aria-label="Previous moderation community">Previous</button>
+          <p id="moderation-position" aria-live="polite" aria-atomic="true">1 of 7</p>
+          <button id="moderation-next" type="button" aria-label="Next moderation community">Next</button>
+        </div>
+      </div>
       <h3 class="subheading">How I handle reports</h3>
       <ol class="moderation-process" aria-label="Moderation process">
         <li><div><h4>Pause the situation</h4><p>I ask players to pause, then name the behavior that needs to stop.</p></div></li>
@@ -328,6 +384,26 @@
     const snareSteps = new Set([2, 6, 10, 14]);
     const chordProgression = [[50, 53, 57, 60, 64], [46, 50, 53, 57, 60]];
     const bassLine = [[38, 45], [34, 41]];
+    const moderationCarousel = $('moderation-carousel');
+    const moderationSlides = [...moderationCarousel.querySelectorAll('.moderation-slide')];
+    const moderationPosition = $('moderation-position');
+    let moderationIndex = 0;
+
+    function showModerationSlide(offset) {
+      moderationSlides[moderationIndex].hidden = true;
+      moderationIndex = (moderationIndex + offset + moderationSlides.length) % moderationSlides.length;
+      moderationSlides[moderationIndex].hidden = false;
+      moderationPosition.textContent = `${moderationIndex + 1} of ${moderationSlides.length}`;
+    }
+
+    $('moderation-previous').addEventListener('click', () => showModerationSlide(-1));
+    $('moderation-next').addEventListener('click', () => showModerationSlide(1));
+    moderationCarousel.addEventListener('keydown', event => {
+      if (event.target !== moderationCarousel) return;
+      if (event.key === 'ArrowLeft') { event.preventDefault(); showModerationSlide(-1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); showModerationSlide(1); }
+    });
+
     const musicMenuToggle = $('music-menu-toggle');
     const musicMenu = $('music-menu');
     const musicPlay = $('music-play');
