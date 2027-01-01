@@ -365,16 +365,11 @@ main section h2 { padding-left: 14px; border-left: 3px solid var(--accent); }
 }
 .bug-replay-screen { position: relative; min-height: 240px; overflow: hidden; background: #183e8a; }
 .bug-replay-screen img { display: block; width: 100%; height: 100%; min-height: 240px; object-fit: cover; }
-.bug-replay-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
-.bug-replay-screen.is-flickering img { animation: reported-image-pulse .8s ease-out both; }
-.bug-replay-screen.is-flickering .bug-replay-flash { animation: reported-flicker .8s ease-out both; }
-@keyframes reported-image-pulse {
-  0%, 100% { filter: none; }
-  35% { filter: brightness(.72) saturate(.72); }
-}
+.bug-replay-flash { position: absolute; inset: 0; background: #000; opacity: 0; }
+.bug-replay-screen.is-flickering .bug-replay-flash { animation: reported-flicker .45s steps(1, end) both; }
 @keyframes reported-flicker {
-  0%, 100% { opacity: 0; }
-  35% { opacity: .34; }
+  0%, 59%, 76%, 100% { opacity: 0; }
+  60%, 75% { opacity: 1; }
 }
 .bug-replay-controls { display: grid; align-content: center; gap: 12px; }
 .bug-replay-controls button {
