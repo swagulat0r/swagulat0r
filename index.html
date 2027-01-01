@@ -6,7 +6,7 @@
   <title>FUNG0985 | QA, moderation and events</title>
   <meta name="description" content="FUNG0985: game QA testing, moderation and event organization.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23bb452e'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='20' fill='%23fffefa'%3EF%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20270101c">
+  <link rel="stylesheet" href="style.css?v=20270101d">
 </head>
 <body>
   <div class="portfolio-shell">
@@ -48,13 +48,26 @@
 
     <div class="page-content">
       <header class="hero">
-        <h1>Game QA, moderation, and events</h1>
-        <p class="hero-description">I’ve tested 23 games and moderated 7 communities. I’ve also helped organize events.</p>
-        <div class="hero-actions">
-          <a class="primary-button" href="#qa">Browse tested games</a>
-          <a class="text-button" href="#bug-report">Read the Anime Zero report</a>
+        <div class="hero-copy">
+          <h1>Game QA, moderation, and events</h1>
+          <p class="hero-description">I’ve tested 23 games and moderated 7 communities. I’ve also helped organize events.</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#qa">Browse tested games</a>
+            <a class="text-button" href="#bug-report">Read the Anime Zero report</a>
+          </div>
+          <p class="hero-status">Available for QA, moderation, and event organization.</p>
         </div>
-        <p class="hero-status">Available for QA, moderation, and event organization.</p>
+        <div class="hero-game-wall" role="group" aria-label="Roblox game thumbnails">
+          <a class="hero-game hero-game-main" href="https://www.roblox.com/games/127380660530951" target="_blank" rel="noopener">
+            <img src="assets/games/thumb-127380660530951.webp" alt="Survive Overnight in a Mega Store" width="800" height="450">
+          </a>
+          <a class="hero-game" href="https://www.roblox.com/games/4637668954" target="_blank" rel="noopener">
+            <img src="assets/games/thumb-4637668954.webp" alt="Rensselaer County RP" width="800" height="450" loading="lazy">
+          </a>
+          <a class="hero-game" href="https://www.roblox.com/games/139766023909499" target="_blank" rel="noopener">
+            <img src="assets/games/thumb-139766023909499.webp" alt="Slap Duels" width="800" height="450" loading="lazy">
+          </a>
+        </div>
       </header>
 
       <main>
@@ -214,6 +227,16 @@
             <li>The first test began about 30 seconds after the match started loading.</li>
           </ul>
         </details>
+      </div>
+      <div class="bug-replay">
+        <div id="bug-replay-screen" class="bug-replay-screen" role="img" aria-label="A visual recreation of the reported screen flicker">
+          <img src="assets/games/thumb-114574503491412.webp" alt="" width="800" height="450" loading="lazy">
+          <span class="bug-replay-flash" aria-hidden="true"></span>
+        </div>
+        <div class="bug-replay-controls">
+          <button id="bug-replay-button" type="button">Replay first swap</button>
+          <p id="bug-replay-status" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -701,6 +724,17 @@
       quizOptions.querySelector('button').focus();
     });
     renderQuiz();
+
+    const bugReplayScreen = $('bug-replay-screen');
+    let bugReplayTimer = 0;
+    $('bug-replay-button').addEventListener('click', () => {
+      window.clearTimeout(bugReplayTimer);
+      bugReplayScreen.classList.remove('is-flickering');
+      void bugReplayScreen.offsetWidth;
+      bugReplayScreen.classList.add('is-flickering');
+      $('bug-replay-status').textContent = 'First Chisa → Cha swap: screen flicker observed.';
+      bugReplayTimer = window.setTimeout(() => bugReplayScreen.classList.remove('is-flickering'), 800);
+    });
 
     function show(step) {
       if (!games.length) return;
