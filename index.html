@@ -6,7 +6,7 @@
   <title>FUNG0985 | QA, moderation and events</title>
   <meta name="description" content="FUNG0985: game QA testing, moderation and event organization.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23bb452e'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='20' fill='%23fffefa'%3EF%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20270101a">
+  <link rel="stylesheet" href="style.css?v=20270101b">
 </head>
 <body>
   <div class="portfolio-shell">
@@ -102,20 +102,34 @@
 
     <section id="spotlight" hidden>
       <h2>Live Roblox game stats</h2>
+      <dl class="spotlight-totals">
+        <div><dt>Current CCU</dt><dd id="total-playing">—</dd></div>
+        <div><dt>Total visits</dt><dd id="total-visits">—</dd></div>
+      </dl>
+      <p class="spotlight-total-caption">Across tracked Roblox games I’ve tested</p>
       <div id="spotlight-carousel" class="spotlight-carousel" role="group" aria-label="Featured Roblox game">
-        <a id="game" class="spotlight-current" target="_blank" rel="noopener" aria-label="Open featured Roblox game">
-          <span class="spotlight-shot"><img class="spotlight-image" alt="" loading="lazy" decoding="async" width="800" height="450"></span>
-          <span class="spotlight-card-body">
-            <strong class="spotlight-card-name"></strong>
-            <dl class="spotlight-card-stats">
-              <div><dt>Playing</dt><dd data-stat="playing"></dd></div>
-              <div><dt>Visits</dt><dd data-stat="visits"></dd></div>
-              <div><dt>Favorites</dt><dd data-stat="favorites"></dd></div>
-            </dl>
-          </span>
-        </a>
+        <div class="spotlight-stage">
+          <button id="previous-preview" class="spotlight-preview" type="button" aria-label="Preview previous game">
+            <img alt="" aria-hidden="true" width="800" height="450">
+          </button>
+          <a id="game" class="spotlight-current" target="_blank" rel="noopener" aria-label="Open featured Roblox game">
+            <span class="spotlight-shot"><img class="spotlight-image" alt="" decoding="async" width="800" height="450"></span>
+            <span class="spotlight-card-body">
+              <strong class="spotlight-card-name"></strong>
+              <dl class="spotlight-card-stats">
+                <div><dt>Playing</dt><dd data-stat="playing"></dd></div>
+                <div><dt>Visits</dt><dd data-stat="visits"></dd></div>
+                <div><dt>Favorites</dt><dd data-stat="favorites"></dd></div>
+              </dl>
+            </span>
+          </a>
+          <button id="next-preview" class="spotlight-preview" type="button" aria-label="Preview next game">
+            <img alt="" aria-hidden="true" width="800" height="450">
+          </button>
+        </div>
         <div class="spotlight-controls">
           <button id="prev" type="button" aria-label="Show previous game">Previous game</button>
+          <button id="autoplay-toggle" type="button" aria-pressed="true" aria-label="Pause automatic game carousel">Pause</button>
           <p id="game-position" aria-live="polite"></p>
           <button id="next" type="button" aria-label="Show next game">Next game</button>
         </div>
@@ -282,7 +296,8 @@
   </div>
   <script>
     const $ = id => document.getElementById(id);
-    let games = [], i = 0;
+    let games = [], i = 0, carouselTimer = 0;
+    let autoplayEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let musicContext = null, musicOutput = null, noiseBuffer = null;
     let musicPlaying = false, musicTimer = 0, musicStep = 0;
     const beatStepDuration = 60 / 78 / 2;
@@ -693,18 +708,46 @@
 
       const current = $('game');
       const game = games[i];
+      const previous = games[(i - 1 + games.length) % games.length];
+      const next = games[(i + 1) % games.length];
       current.href = game.url;
       current.setAttribute('aria-label', `Open ${game.name} on Roblox`);
       current.querySelector('.spotlight-card-name').textContent = game.name;
-      const placeId = game.url.split('/').filter(Boolean).pop();
+      const setGameImage = (image, item) => {
+        const placeId = item.url.split('/').filter(Boolean).pop();
+        image.onerror = () => { image.onerror = null; image.src = `assets/games/icon-${placeId}.webp`; };
+        image.src = `assets/games/thumb-${placeId}.webp`;
+      };
       const image = current.querySelector('.spotlight-image');
-      image.onerror = () => { image.onerror = null; image.src = `assets/games/icon-${placeId}.webp`; };
-      image.src = `assets/games/thumb-${placeId}.webp`;
+      setGameImage(image, game);
       image.alt = `${game.name} on Roblox`;
+      $('previous-preview').setAttribute('aria-label', `Show previous game: ${previous.name}`);
+      $('next-preview').setAttribute('aria-label', `Show next game: ${next.name}`);
+      setGameImage($('previous-preview').querySelector('img'), previous);
+      setGameImage($('next-preview').querySelector('img'), next);
       for (const key of ['playing', 'visits', 'favorites']) {
         current.querySelector(`[data-stat="${key}"]`).textContent = game[key].toLocaleString('en');
       }
       $('game-position').textContent = `Game ${i + 1} of ${games.length}`;
+    }
+    function stopAutoplay() {
+      window.clearInterval(carouselTimer);
+      carouselTimer = 0;
+    }
+    function startAutoplay() {
+      stopAutoplay();
+      const carousel = $('spotlight-carousel');
+      if (autoplayEnabled && !document.hidden && !carousel.matches(':hover') && !carousel.contains(document.activeElement)) {
+        carouselTimer = window.setInterval(() => show(1), 6500);
+      }
+    }
+    function setAutoplay(enabled) {
+      autoplayEnabled = enabled;
+      const toggle = $('autoplay-toggle');
+      toggle.textContent = enabled ? 'Pause' : 'Play';
+      toggle.setAttribute('aria-pressed', String(enabled));
+      toggle.setAttribute('aria-label', `${enabled ? 'Pause' : 'Resume'} automatic game carousel`);
+      startAutoplay();
     }
     fetch('stats.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
       games = d.games;
@@ -715,13 +758,26 @@
         return;
       }
       $('spotlight').hidden = false;
+      $('total-playing').textContent = games.reduce((sum, game) => sum + Number(game.playing || 0), 0).toLocaleString('en');
+      $('total-visits').textContent = games.reduce((sum, game) => sum + Number(game.visits || 0), 0).toLocaleString('en');
       $('updated').textContent = 'Stats last updated ' + new Date(d.updated).toLocaleString();
       show(0);
+      setAutoplay(autoplayEnabled);
     }).catch(() => {
       $('stats-loading').innerHTML = '<span>Game stats are unavailable.</span>';
     });
     $('prev').onclick = () => show(-1);
     $('next').onclick = () => show(1);
+    $('previous-preview').onclick = () => show(-1);
+    $('next-preview').onclick = () => show(1);
+    $('autoplay-toggle').onclick = () => setAutoplay(!autoplayEnabled);
+    document.addEventListener('visibilitychange', startAutoplay);
+    $('spotlight-carousel').addEventListener('mouseenter', stopAutoplay);
+    $('spotlight-carousel').addEventListener('mouseleave', startAutoplay);
+    $('spotlight-carousel').addEventListener('focusin', stopAutoplay);
+    $('spotlight-carousel').addEventListener('focusout', event => {
+      if (!$('spotlight-carousel').contains(event.relatedTarget)) startAutoplay();
+    });
     $('spotlight-carousel').addEventListener('keydown', event => {
       if (event.key === 'ArrowLeft') { event.preventDefault(); show(-1); }
       if (event.key === 'ArrowRight') { event.preventDefault(); show(1); }
